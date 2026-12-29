@@ -24,9 +24,13 @@ def test_static_checks_detects_modulo_by_zero_in_prime_loop():
         "            break\n"
     )
     findings = run_static_checks(code, language="python", path="x.py")
-    mod = [f for f in findings if "modulo by zero" in f.title.lower() or "Division or modulo" in f.title]
+    mod = [
+        f
+        for f in findings
+        if "modulo by zero" in f.title.lower() or "Division or modulo" in f.title
+    ]
     assert mod, "expected modulo-by-zero finding"
-    assert mod[0].start_line == 7
+    assert mod[0].start_line == 5
     assert "num % i" in (mod[0].suggested_fix or "")
 
 

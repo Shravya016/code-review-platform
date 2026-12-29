@@ -1,15 +1,15 @@
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
+from codereview_common.db.models import FindingRow, Review
+from codereview_common.schemas import MetricsSummary
 from fastapi import APIRouter, Depends
 from sqlalchemy import func, select
 
 from codereview_api.auth import AuthContext, require_bearer
 from codereview_api.deps import DbSession
-from codereview_common.db.models import FindingRow, Review
-from codereview_common.schemas import MetricsSummary
 
 router = APIRouter(prefix="/metrics", tags=["metrics"])
 
@@ -19,7 +19,7 @@ async def metrics_summary(
     auth: Annotated[AuthContext, Depends(require_bearer)],
     session: DbSession,
 ):
-    since = datetime.now(timezone.utc) - timedelta(days=7)
+    since = datetime.now(UTC) - timedelta(days=7)
     try:
         return await _metrics_from_db(session, auth, since)
     except Exception:
@@ -31,7 +31,9 @@ async def metrics_summary(
         )
 
 
-async def _metrics_from_db(session: DbSession, auth: AuthContext, since: datetime) -> MetricsSummary:
+async def _metrics_from_db(
+    session: DbSession, auth: AuthContext, since: datetime
+) -> MetricsSummary:
     total_reviews = await session.scalar(
         select(func.count())
         .select_from(Review)

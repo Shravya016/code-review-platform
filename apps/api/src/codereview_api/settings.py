@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     openai_api_key: str | None = Field(default=None, alias="OPENAI_API_KEY")
     mistral_api_key: str | None = Field(default=None, alias="MISTRAL_API_KEY")
     gemini_api_key: str | None = Field(default=None, alias="GEMINI_API_KEY")
+    xai_api_key: str | None = Field(default=None, alias="XAI_API_KEY")
     ollama_base_url: str | None = Field(default=None, alias="OLLAMA_BASE_URL")
     embedding_provider: str | None = Field(default=None, alias="EMBEDDING_PROVIDER")
     embedding_model: str | None = Field(default=None, alias="EMBEDDING_MODEL")

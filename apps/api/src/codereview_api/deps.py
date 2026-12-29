@@ -3,10 +3,9 @@ from __future__ import annotations
 from collections.abc import AsyncIterator
 from typing import Annotated
 
+from codereview_common.review.pipeline import RealtimeReviewPipeline
 from fastapi import Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
-
-from codereview_common.review.pipeline import RealtimeReviewPipeline
 
 
 async def get_db(request: Request) -> AsyncIterator[AsyncSession]:

@@ -171,15 +171,15 @@ def _infer_line_for_finding(finding: Finding, source_code: str) -> Finding:
     candidates: list[int] = []
     if "sql" in text or "injection" in text or "query" in text:
         for i, ln in enumerate(lines, start=1):
-            l = ln.lower()
+            lowered = ln.lower()
             if (
-                "select " in l
-                or "insert " in l
-                or "update " in l
-                or "delete " in l
-                or "execute(" in l
-                or " query" in l
-                or "q =" in l
+                "select " in lowered
+                or "insert " in lowered
+                or "update " in lowered
+                or "delete " in lowered
+                or "execute(" in lowered
+                or " query" in lowered
+                or "q =" in lowered
             ):
                 candidates.append(i)
         if candidates:
@@ -216,7 +216,9 @@ def _finding_specificity_score(f: Finding) -> tuple[int, int, int]:
     # Higher is better.
     has_line = 1 if f.start_line else 0
     has_fix = 1 if f.suggested_fix else 0
-    non_generic_title = 1 if len(f.title) > 12 and f.title.lower() not in {"code review", "security"} else 0
+    non_generic_title = (
+        1 if len(f.title) > 12 and f.title.lower() not in {"code review", "security"} else 0
+    )
     return (has_line, has_fix, non_generic_title)
 
 
@@ -278,12 +280,24 @@ def _looks_relevant_to_code(finding: Finding, source_code: str) -> bool:
         return False
 
     keyword_rules: list[tuple[tuple[str, ...], tuple[str, ...]]] = [
-        (("sql injection", "sqli", "query"), ("select", "insert", "update", "delete", "sql", "query", "cursor", "execute", "db")),
-        (("ssrf", "server-side request forgery"), ("http", "https", "requests", "urllib", "fetch", "urlopen", "socket")),
-        (("xss", "cross-site scripting"), ("html", "template", "innerhtml", "render", "dom", "script")),
+        (
+            ("sql injection", "sqli", "query"),
+            ("select", "insert", "update", "delete", "sql", "query", "cursor", "execute", "db"),
+        ),
+        (
+            ("ssrf", "server-side request forgery"),
+            ("http", "https", "requests", "urllib", "fetch", "urlopen", "socket"),
+        ),
+        (
+            ("xss", "cross-site scripting"),
+            ("html", "template", "innerhtml", "render", "dom", "script"),
+        ),
         (("path traversal",), ("path", "open(", "pathlib", "os.path", "file")),
         (("deserialization", "pickle", "yaml.load"), ("pickle", "yaml", "deserialize", "loads(")),
-        (("auth", "authentication", "authorization", "token", "jwt", "secret key"), ("auth", "token", "jwt", "password", "secret", "login")),
+        (
+            ("auth", "authentication", "authorization", "token", "jwt", "secret key"),
+            ("auth", "token", "jwt", "password", "secret", "login"),
+        ),
     ]
     for issue_terms, code_terms in keyword_rules:
         if any(t in text for t in issue_terms):
@@ -307,10 +321,10 @@ def _parse_structured_markdown_findings(raw: str, default_path: str | None) -> l
         end_line = re.search(r"\*\s*End Line:\s*(\d+)", body)
         suggested = re.search(r"\*\s*Suggested Fix:\s*(.+)", body)
         detail_text = detail.group(1).strip() if detail else title
-        cat_raw = (category.group(1).strip().lower() if category else "quality")
+        cat_raw = category.group(1).strip().lower() if category else "quality"
         if cat_raw not in {c.value for c in FindingCategory}:
             cat_raw = "security" if "security" in cat_raw else "quality"
-        sev_raw = (severity.group(1).strip().lower() if severity else "medium")
+        sev_raw = severity.group(1).strip().lower() if severity else "medium"
         if sev_raw not in {s.value for s in Severity}:
             sev_raw = "medium"
         findings.append(
@@ -331,7 +345,9 @@ def _parse_structured_markdown_findings(raw: str, default_path: str | None) -> l
     return findings
 
 
-def _parse_findings_payload(raw: str, default_path: str | None, source_code: str | None = None) -> list[Finding]:
+def _parse_findings_payload(
+    raw: str, default_path: str | None, source_code: str | None = None
+) -> list[Finding]:
     data = _coerce_llm_json(raw)
     parsed_structured = isinstance(data.get("findings"), list)
     items = data.get("findings", [])
@@ -427,7 +443,9 @@ def dedupe_findings(findings: list[Finding]) -> list[Finding]:
     for f in findings:
         title_norm = re.sub(r"\W+", " ", f.title.lower()).strip()
         detail_norm = re.sub(r"\W+", " ", f.detail.lower()).strip()
-        merged_key = f"{f.path}|{f.start_line}|{f.category.value}|{title_norm[:80]}|{detail_norm[:120]}"
+        merged_key = (
+            f"{f.path}|{f.start_line}|{f.category.value}|{title_norm[:80]}|{detail_norm[:120]}"
+        )
         fp = fingerprint_finding(f.path, f.start_line, merged_key)
         if fp in seen:
             continue
@@ -455,6 +473,7 @@ class RealtimeReviewPipeline:
         ollama_base: str | None,
         memory: PineconeMemoryService | None,
         gemini_key: str | None = None,
+        xai_key: str | None = None,
     ) -> None:
         self.default_provider = default_provider
         self.default_model = default_model
@@ -462,6 +481,7 @@ class RealtimeReviewPipeline:
         self.mistral_key = mistral_key
         self.ollama_base = ollama_base
         self.gemini_key = gemini_key
+        self.xai_key = xai_key
         self.memory = memory
         self.prompts = PromptRenderer()
 
@@ -472,7 +492,34 @@ class RealtimeReviewPipeline:
             mistral_key=self.mistral_key,
             ollama_base=self.ollama_base,
             gemini_key=self.gemini_key,
+            xai_key=self.xai_key,
         )
+
+    def _provider_ready(self, name: str) -> bool:
+        n = name.lower()
+        if n == "gemini":
+            return bool(self.gemini_key)
+        if n in ("grok", "xai"):
+            return bool(self.xai_key)
+        if n == "openai":
+            return bool(self.openai_key)
+        if n == "mistral":
+            return bool(self.mistral_key)
+        return n == "ollama"
+
+    def _fallback_targets(self, provider: str, model: str) -> list[tuple[str, str]]:
+        targets: list[tuple[str, str]] = []
+
+        def add(name: str, model_id: str) -> None:
+            item = (name, model_id)
+            if item not in targets and self._provider_ready(name):
+                targets.append(item)
+
+        add(provider, model)
+        for model_id in ("gemini-3.1-flash-lite", "gemini-flash-lite-latest"):
+            add("gemini", model_id)
+        add("grok", "grok-4-1-fast-non-reasoning")
+        return targets
 
     async def run(
         self,
@@ -531,38 +578,49 @@ class RealtimeReviewPipeline:
         timings["llm_ms"] = 0.0
         timings["parse_ms"] = 0.0
         if run_llm:
-            provider = self._provider(provider_name)
             system = self.prompts.system_reviewer()
             user = self.prompts.user_realtime(req, rag_context)
-            comp = CompletionRequest(
-                model=model,
-                system=system,
-                user=user,
-                temperature=0.15,
-                max_tokens=4096,
-                response_format_json=provider_name in ("openai", "mistral", "gemini"),
-            )
+            targets = self._fallback_targets(provider_name, model)
             t_llm = time.perf_counter()
-            try:
-                raw = await provider.complete(client, comp)
-                timings["llm_ms"] = (time.perf_counter() - t_llm) * 1000
-                t_parse = time.perf_counter()
-                parsed = _parse_findings_payload(raw, req.path, req.content)
-                timings["parse_ms"] = (time.perf_counter() - t_parse) * 1000
-            except httpx.ReadTimeout:
-                timings["llm_ms"] = (time.perf_counter() - t_llm) * 1000
-                llm_warning = (
-                    f"LLM timed out waiting for {provider_name} ({model}). "
-                    "Is Ollama running? Try a smaller model (llama3.2:3b) or run `ollama run "
-                    f"{model}` once to preload it. Returning static analysis only."
+            last_error = "no model available"
+            for index, (candidate_provider, candidate_model) in enumerate(targets):
+                provider = self._provider(candidate_provider)
+                comp = CompletionRequest(
+                    model=candidate_model,
+                    system=system,
+                    user=user,
+                    temperature=0.15,
+                    max_tokens=4096,
+                    response_format_json=candidate_provider
+                    in ("openai", "mistral", "gemini", "grok", "xai"),
                 )
-                logger.warning("%s", llm_warning)
-            except httpx.ConnectError:
+                try:
+                    raw = await provider.complete(client, comp)
+                    timings["llm_ms"] = (time.perf_counter() - t_llm) * 1000
+                    t_parse = time.perf_counter()
+                    parsed = _parse_findings_payload(raw, req.path, req.content)
+                    timings["parse_ms"] = (time.perf_counter() - t_parse) * 1000
+                    provider_name = candidate_provider
+                    model = candidate_model
+                    if index:
+                        llm_warning = (
+                            "Primary model was unavailable. "
+                            f"Used {candidate_provider}/{candidate_model}."
+                        )
+                    break
+                except httpx.HTTPStatusError as exc:
+                    status_code = exc.response.status_code if exc.response is not None else 0
+                    last_error = f"{candidate_provider}/{candidate_model} HTTP {status_code}"
+                    logger.warning("LLM fallback after %s", last_error)
+                    if status_code not in {408, 409, 429, 500, 502, 503, 504}:
+                        raise
+                except (httpx.ReadTimeout, httpx.ConnectError) as exc:
+                    last_error = f"{candidate_provider}/{candidate_model} {type(exc).__name__}"
+                    logger.warning("LLM fallback after %s", last_error)
+            else:
                 timings["llm_ms"] = (time.perf_counter() - t_llm) * 1000
                 llm_warning = (
-                    f"Cannot reach LLM at configured URL for {provider_name}. "
-                    "Start Ollama (`ollama serve`) and set OLLAMA_BASE_URL=http://host.docker.internal:11434/v1 "
-                    "in infra/compose/.env. Returning static analysis only."
+                    f"Every configured model failed ({last_error}). Returning static analysis only."
                 )
                 logger.warning("%s", llm_warning)
 
@@ -629,5 +687,7 @@ class RealtimeReviewPipeline:
             return "mistral-small-latest"
         if p == "gemini":
             return "gemini-3.5-flash-lite"
+        if p in ("grok", "xai"):
+            return "grok-4-1-fast-non-reasoning"
         # Ollama: set DEFAULT_LLM_MODEL (e.g. deepseek-coder:6.7b); this is only a fallback
         return "llama3.2"

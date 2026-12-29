@@ -35,4 +35,3 @@ def require_bearer(authorization: str | None = Header(default=None)) -> AuthCont
     if not org:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid API key")
     return AuthContext(org_id=org)
-

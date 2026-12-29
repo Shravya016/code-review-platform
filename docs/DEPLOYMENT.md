@@ -18,6 +18,8 @@
 | `DEFAULT_LLM_MODEL` | Model id, e.g. `deepseek-coder:6.7b` for Ollama |
 | `OLLAMA_BASE_URL` | OpenAI-compatible base URL including `/v1`, e.g. `http://127.0.0.1:11434/v1` |
 | `OPENAI_API_KEY` / `MISTRAL_API_KEY` | LLM credentials (not required if using Ollama only) |
+| `GEMINI_API_KEY` | Gemini key used by the public demo reviewer |
+| `XAI_API_KEY` | Optional Grok fallback key. Add it in the Vercel project **code-review-api** under Settings → Environment Variables, then redeploy the API. Do not commit the value. |
 | `PINECONE_API_KEY` / `PINECONE_INDEX` | Vector memory (optional) |
 | `EMBEDDING_PROVIDER` | `ollama` or `openai` (defaults to Ollama if `OLLAMA_BASE_URL` is set and no OpenAI key) |
 | `EMBEDDING_MODEL` | Ollama: `nomic-embed-text` (768 dim). OpenAI: `text-embedding-3-small` (1536 dim) |

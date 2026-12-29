@@ -40,7 +40,9 @@ def _line_no(content: str, idx: int) -> int:
     return content.count("\n", 0, idx) + 1
 
 
-def run_static_checks(content: str, *, language: str = "plaintext", path: str | None = None) -> list[Finding]:
+def run_static_checks(
+    content: str, *, language: str = "plaintext", path: str | None = None
+) -> list[Finding]:
     findings: list[Finding] = []
     lower_lang = (language or "").lower()
 
@@ -50,28 +52,39 @@ def run_static_checks(content: str, *, language: str = "plaintext", path: str | 
                 category=FindingCategory.SECURITY,
                 severity=Severity.HIGH,
                 title="Potential unsafe dynamic execution",
-                detail="Using eval/exec can execute untrusted input and lead to remote code execution.",
+                detail=(
+                    "Using eval/exec can execute untrusted input and lead to remote code execution."
+                ),
                 path=path,
                 line=_line_no(content, m.start()),
                 cwe_id="CWE-94",
                 owasp="A03:2021-Injection",
-                suggested_fix="Replace eval/exec with explicit parsing or a safe allowlisted dispatch table.",
+                suggested_fix=(
+                    "Replace eval/exec with explicit parsing or a safe allowlisted dispatch table."
+                ),
                 references=["https://cwe.mitre.org/data/definitions/94.html"],
             )
         )
 
-    for m in re.finditer(r"(password|token|secret|api[_-]?key)\s*=\s*['\"][^'\"]+['\"]", content, re.I):
+    for m in re.finditer(
+        r"(password|token|secret|api[_-]?key)\s*=\s*['\"][^'\"]+['\"]", content, re.I
+    ):
         findings.append(
             _mk_finding(
                 category=FindingCategory.SECURITY,
                 severity=Severity.HIGH,
                 title="Hardcoded credential-like value",
-                detail="A literal secret-like assignment was detected. Move credentials to a secret manager or env var.",
+                detail=(
+                    "A literal secret-like assignment was detected. "
+                    "Move credentials to a secret manager or env var."
+                ),
                 path=path,
                 line=_line_no(content, m.start()),
                 cwe_id="CWE-798",
                 owasp="A07:2021-Identification and Authentication Failures",
-                suggested_fix="Read secret from environment variables and rotate any exposed credentials.",
+                suggested_fix=(
+                    "Read secret from environment variables and rotate any exposed credentials."
+                ),
                 references=["https://cwe.mitre.org/data/definitions/798.html"],
             )
         )
@@ -82,12 +95,17 @@ def run_static_checks(content: str, *, language: str = "plaintext", path: str | 
                 category=FindingCategory.SECURITY,
                 severity=Severity.HIGH,
                 title="Possible SQL injection via dynamic query construction",
-                detail="SQL statement appears to be assembled dynamically. Use parameterized queries.",
+                detail=(
+                    "SQL statement appears to be assembled dynamically. Use parameterized queries."
+                ),
                 path=path,
                 line=_line_no(content, m.start()),
                 cwe_id="CWE-89",
                 owasp="A03:2021-Injection",
-                suggested_fix="Use bind parameters (e.g. SQLAlchemy text(..., bindparams=...)) instead of string concatenation.",
+                suggested_fix=(
+                    "Use bind parameters (e.g. SQLAlchemy text(..., bindparams=...)) "
+                    "instead of string concatenation."
+                ),
                 references=["https://cwe.mitre.org/data/definitions/89.html"],
             )
         )
@@ -105,7 +123,8 @@ def run_static_checks(content: str, *, language: str = "plaintext", path: str | 
                 fixed_line = re.sub(r"%\s*0\b", f"% {loop_var}", line)
                 detail = (
                     "Modulo or division by zero raises ZeroDivisionError at runtime. "
-                    f"In a loop over `{loop_var}`, the remainder check should use `{loop_var}`, not `0`."
+                    f"In a loop over `{loop_var}`, the remainder check should use "
+                    f"`{loop_var}`, not `0`."
                 )
                 findings.append(
                     _mk_finding(
@@ -129,7 +148,9 @@ def run_static_checks(content: str, *, language: str = "plaintext", path: str | 
                     detail="Bare except hides unexpected failures and makes debugging difficult.",
                     path=path,
                     line=_line_no(content, m.start()),
-                    suggested_fix="Catch specific exceptions (e.g. `except ValueError:`) and log context.",
+                    suggested_fix=(
+                        "Catch specific exceptions (e.g. `except ValueError:`) and log context."
+                    ),
                 )
             )
 
@@ -180,15 +201,16 @@ def run_static_checks(content: str, *, language: str = "plaintext", path: str | 
                         severity=Severity.MEDIUM,
                         title="Environment value may be None",
                         detail=(
-                            f"`{var} = os.environ.get(...)` returns None when the variable is missing. "
+                            f"`{var} = os.environ.get(...)` returns None when the "
+                            "variable is missing. "
                             "Using it without a check can produce an invalid header or crash later."
                         ),
                         path=path,
                         line=_line_no(content, env_get.start()),
                         suggested_fix=(
-                            f"{var} = os.environ.get(\"{var}\")\n"
+                            f'{var} = os.environ.get("{var}")\n'
                             f"if not {var}:\n"
-                            f"    raise RuntimeError(\"{var} is not set\")"
+                            f'    raise RuntimeError("{var} is not set")'
                         ),
                     )
                 )
@@ -203,7 +225,9 @@ def run_static_checks(content: str, *, language: str = "plaintext", path: str | 
                     detail="`var` has function scope and can cause subtle hoisting bugs.",
                     path=path,
                     line=_line_no(content, m.start()),
-                    suggested_fix="Prefer `const` by default and `let` when reassignment is needed.",
+                    suggested_fix=(
+                        "Prefer `const` by default and `let` when reassignment is needed."
+                    ),
                 )
             )
 
@@ -217,7 +241,10 @@ def run_static_checks(content: str, *, language: str = "plaintext", path: str | 
                 detail="Long lines reduce readability and usually indicate missing abstractions.",
                 path=path,
                 line=long_lines[0],
-                suggested_fix="Wrap long statements and extract helper functions to keep line length consistent.",
+                suggested_fix=(
+                    "Wrap long statements and extract helper functions to keep "
+                    "line length consistent."
+                ),
             )
         )
 

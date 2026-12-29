@@ -6,6 +6,11 @@ from collections.abc import AsyncIterator
 from typing import Annotated
 
 import httpx
+from codereview_common.db.models import FindingRow, Review
+from codereview_common.queue.redis_queue import enqueue_job
+from codereview_common.rag.redaction import fingerprint_finding
+from codereview_common.review.pipeline import RealtimeReviewPipeline
+from codereview_common.schemas import Finding, RealtimeReviewRequest, ReviewResult
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.responses import StreamingResponse
 from sqlalchemy import select
@@ -14,11 +19,6 @@ from sqlalchemy.orm import selectinload
 from codereview_api.auth import AuthContext, require_bearer
 from codereview_api.deps import DbSession, Pipeline, get_http, get_redis
 from codereview_api.schemas_extra import PrEnqueueRequest
-from codereview_common.db.models import FindingRow, Review
-from codereview_common.queue.redis_queue import enqueue_job
-from codereview_common.rag.redaction import fingerprint_finding
-from codereview_common.review.pipeline import RealtimeReviewPipeline
-from codereview_common.schemas import Finding, RealtimeReviewRequest, ReviewResult
 
 router = APIRouter(prefix="/reviews", tags=["reviews"])
 
@@ -51,13 +51,15 @@ async def realtime_review(
         raise HTTPException(
             status.HTTP_502_BAD_GATEWAY,
             "Ollama/LLM read timeout. Ensure Ollama is running (`ollama serve`), model is pulled "
-            "(`ollama pull llama3.2:3b`), and OLLAMA_BASE_URL=http://host.docker.internal:11434/v1. "
+            "(`ollama pull llama3.2:3b`), and "
+            "OLLAMA_BASE_URL=http://host.docker.internal:11434/v1. "
             "Try a smaller model if RAM is limited.",
         ) from e
     except httpx.ConnectError as e:
         raise HTTPException(
             status.HTTP_502_BAD_GATEWAY,
-            "Cannot connect to Ollama. Start Ollama on the host and verify OLLAMA_BASE_URL in infra/compose/.env.",
+            "Cannot connect to Ollama. Start Ollama on the host and verify "
+            "OLLAMA_BASE_URL in infra/compose/.env.",
         ) from e
 
     review_id = uuid.uuid4()

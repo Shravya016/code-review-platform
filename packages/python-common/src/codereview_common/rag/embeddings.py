@@ -113,6 +113,4 @@ async def embed_texts(
         return await embed_openai(
             client, settings.openai_api_key or "", texts, model=settings.model
         )
-    return await embed_ollama(
-        client, settings.ollama_base_url or "", texts, model=settings.model
-    )
+    return await embed_ollama(client, settings.ollama_base_url or "", texts, model=settings.model)

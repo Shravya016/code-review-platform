@@ -1,5 +1,5 @@
-import hmac
 import hashlib
+import hmac
 
 from codereview_common.github.auth import verify_webhook_signature
 

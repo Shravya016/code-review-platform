@@ -10,9 +10,6 @@ from pathlib import Path
 
 import httpx
 import redis.asyncio as redis
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
-
 from codereview_common.db.models import EvalRun, FindingRow, Review
 from codereview_common.github.auth import get_installation_token
 from codereview_common.github.client import GitHubRestClient
@@ -21,6 +18,8 @@ from codereview_common.rag.pinecone_service import PineconeMemoryService
 from codereview_common.rag.redaction import fingerprint_finding
 from codereview_common.review.pipeline import RealtimeReviewPipeline
 from codereview_common.schemas import RealtimeReviewRequest
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("codereview_worker")
@@ -223,8 +222,10 @@ async def process_eval_job(
         if expected & cwe_hits:
             hits += 1
     metrics = {"cases": len(rows), "cwe_recall_approx": hits / len(rows) if rows else 0.0}
-    model_name = job.get("model") or pipeline.default_model or pipeline.default_model_for(
-        pipeline.default_provider
+    model_name = (
+        job.get("model")
+        or pipeline.default_model
+        or pipeline.default_model_for(pipeline.default_provider)
     )
     session.add(
         EvalRun(
@@ -261,6 +262,8 @@ async def worker_loop() -> None:
         openai_key=os.environ.get("OPENAI_API_KEY"),
         mistral_key=os.environ.get("MISTRAL_API_KEY"),
         ollama_base=os.environ.get("OLLAMA_BASE_URL"),
+        gemini_key=os.environ.get("GEMINI_API_KEY"),
+        xai_key=os.environ.get("XAI_API_KEY"),
         memory=memory,
     )
 

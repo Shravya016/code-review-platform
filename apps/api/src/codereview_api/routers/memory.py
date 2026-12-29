@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from typing import Annotated
 
+from codereview_common.schemas import MemorySearchRequest, MemoryUpsertRequest
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 
 from codereview_api.auth import AuthContext, require_bearer
 from codereview_api.deps import get_http, get_memory
-from codereview_common.schemas import MemorySearchRequest, MemoryUpsertRequest
 
 router = APIRouter(prefix="/memory", tags=["memory"])
 

@@ -5,14 +5,14 @@ import logging
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
+from codereview_common.db.models import GitHubInstallation, IdempotencyKey, Review
+from codereview_common.github.auth import verify_webhook_signature
+from codereview_common.queue.redis_queue import enqueue_job
+from fastapi import APIRouter, Header, HTTPException, Request, status
 from sqlalchemy import select
 
 from codereview_api.deps import DbSession, get_redis
 from codereview_api.settings import get_settings
-from codereview_common.db.models import GitHubInstallation, IdempotencyKey, Review
-from codereview_common.github.auth import verify_webhook_signature
-from codereview_common.queue.redis_queue import enqueue_job
 
 logger = logging.getLogger(__name__)
 
@@ -61,16 +61,15 @@ async def github_webhook(
             return {"duplicate": True}
 
     inst = await session.execute(
-        select(GitHubInstallation).where(
-            GitHubInstallation.installation_id == int(installation_id)
-        )
+        select(GitHubInstallation).where(GitHubInstallation.installation_id == int(installation_id))
     )
     inst_row = inst.scalar_one_or_none()
     org_id: uuid.UUID | None = inst_row.org_id if inst_row else settings.webhook_default_org_id
     if not org_id:
         raise HTTPException(
             status.HTTP_400_BAD_REQUEST,
-            "Unknown GitHub installation; map it in github_installations or set WEBHOOK_DEFAULT_ORG_ID",
+            "Unknown GitHub installation; map it in github_installations "
+            "or set WEBHOOK_DEFAULT_ORG_ID",
         )
 
     head = pr.get("head") or {}

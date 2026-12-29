@@ -2,8 +2,6 @@ from __future__ import annotations
 
 import json
 import logging
-import time
-import uuid
 from abc import ABC, abstractmethod
 from collections.abc import AsyncIterator
 from dataclasses import dataclass
@@ -32,9 +30,7 @@ class LLMProvider(ABC):
         raise NotImplementedError
 
     @abstractmethod
-    async def stream(
-        self, client: httpx.AsyncClient, req: CompletionRequest
-    ) -> AsyncIterator[str]:
+    async def stream(self, client: httpx.AsyncClient, req: CompletionRequest) -> AsyncIterator[str]:
         raise NotImplementedError
         yield  # pragma: no cover
 
@@ -67,9 +63,7 @@ class OpenAIProvider(LLMProvider):
         data = r.json()
         return data["choices"][0]["message"]["content"]
 
-    async def stream(
-        self, client: httpx.AsyncClient, req: CompletionRequest
-    ) -> AsyncIterator[str]:
+    async def stream(self, client: httpx.AsyncClient, req: CompletionRequest) -> AsyncIterator[str]:
         body: dict[str, Any] = {
             "model": req.model,
             "messages": [
@@ -130,9 +124,7 @@ class MistralProvider(LLMProvider):
         data = r.json()
         return data["choices"][0]["message"]["content"]
 
-    async def stream(
-        self, client: httpx.AsyncClient, req: CompletionRequest
-    ) -> AsyncIterator[str]:
+    async def stream(self, client: httpx.AsyncClient, req: CompletionRequest) -> AsyncIterator[str]:
         body = {
             "model": req.model,
             "messages": [
@@ -207,9 +199,7 @@ class OllamaOpenAICompatProvider(LLMProvider):
         data = r.json()
         return data["choices"][0]["message"]["content"]
 
-    async def stream(
-        self, client: httpx.AsyncClient, req: CompletionRequest
-    ) -> AsyncIterator[str]:
+    async def stream(self, client: httpx.AsyncClient, req: CompletionRequest) -> AsyncIterator[str]:
         body: dict[str, Any] = {
             "model": req.model,
             "messages": [
@@ -225,6 +215,71 @@ class OllamaOpenAICompatProvider(LLMProvider):
             f"{self.base_url}/chat/completions",
             json=body,
             timeout=300.0,
+        ) as r:
+            r.raise_for_status()
+            async for line in r.aiter_lines():
+                if not line or not line.startswith("data: "):
+                    continue
+                payload = line.removeprefix("data: ").strip()
+                if payload == "[DONE]":
+                    break
+                try:
+                    chunk = json.loads(payload)
+                    delta = chunk["choices"][0].get("delta") or {}
+                    if "content" in delta and delta["content"]:
+                        yield delta["content"]
+                except (json.JSONDecodeError, KeyError, IndexError):
+                    continue
+
+
+class GrokProvider(LLMProvider):
+    """xAI Grok via its OpenAI-compatible endpoint."""
+
+    name = "grok"
+    BASE_URL = "https://api.x.ai/v1"
+
+    def __init__(self, api_key: str) -> None:
+        self.api_key = api_key
+
+    async def complete(self, client: httpx.AsyncClient, req: CompletionRequest) -> str:
+        body: dict[str, Any] = {
+            "model": req.model,
+            "messages": [
+                {"role": "system", "content": req.system},
+                {"role": "user", "content": req.user},
+            ],
+            "temperature": req.temperature,
+            "max_tokens": req.max_tokens,
+        }
+        if req.response_format_json:
+            body["response_format"] = {"type": "json_object"}
+        r = await client.post(
+            f"{self.BASE_URL}/chat/completions",
+            headers={"Authorization": f"Bearer {self.api_key}"},
+            json=body,
+            timeout=60.0,
+        )
+        r.raise_for_status()
+        data = r.json()
+        return data["choices"][0]["message"]["content"]
+
+    async def stream(self, client: httpx.AsyncClient, req: CompletionRequest) -> AsyncIterator[str]:
+        body: dict[str, Any] = {
+            "model": req.model,
+            "messages": [
+                {"role": "system", "content": req.system},
+                {"role": "user", "content": req.user},
+            ],
+            "temperature": req.temperature,
+            "max_tokens": req.max_tokens,
+            "stream": True,
+        }
+        async with client.stream(
+            "POST",
+            f"{self.BASE_URL}/chat/completions",
+            headers={"Authorization": f"Bearer {self.api_key}"},
+            json=body,
+            timeout=60.0,
         ) as r:
             r.raise_for_status()
             async for line in r.aiter_lines():
@@ -273,9 +328,7 @@ class GeminiProvider(LLMProvider):
         data = r.json()
         return data["choices"][0]["message"]["content"]
 
-    async def stream(
-        self, client: httpx.AsyncClient, req: CompletionRequest
-    ) -> AsyncIterator[str]:
+    async def stream(self, client: httpx.AsyncClient, req: CompletionRequest) -> AsyncIterator[str]:
         body: dict[str, Any] = {
             "model": req.model,
             "messages": [
@@ -316,6 +369,7 @@ def get_provider(
     mistral_key: str | None,
     ollama_base: str | None,
     gemini_key: str | None = None,
+    xai_key: str | None = None,
 ) -> LLMProvider:
     n = name.lower()
     if n == "openai":
@@ -330,6 +384,10 @@ def get_provider(
         if not gemini_key:
             raise ValueError("GEMINI_API_KEY not configured")
         return GeminiProvider(gemini_key)
+    if n in ("grok", "xai"):
+        if not xai_key:
+            raise ValueError("XAI_API_KEY not configured")
+        return GrokProvider(xai_key)
     if n == "ollama":
         base = ollama_base or "http://127.0.0.1:11434/v1"
         return OllamaOpenAICompatProvider(base)

@@ -825,6 +825,7 @@ export function App() {
       setFilter("all");
       appendTerminal([
         `model ${payload.model} · ${payload.latency_ms ?? "?"} ms`,
+        ...(payload.llm_warning ? [payload.llm_warning] : []),
         findings.length === 0
           ? "no issues found in the current file"
           : `found ${findings.length} issue(s)`,

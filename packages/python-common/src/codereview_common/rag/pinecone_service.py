@@ -7,7 +7,6 @@ from uuid import UUID
 import httpx
 
 from codereview_common.rag.embeddings import (
-    EmbeddingSettings,
     embed_texts,
     resolve_embedding_settings,
 )
@@ -90,7 +89,7 @@ class PineconeMemoryService:
         vectors: list[dict[str, Any]] = []
         texts: list[str] = []
         meta_rows: list[dict[str, Any]] = []
-        for i, f in enumerate(findings):
+        for _i, f in enumerate(findings):
             summary = f"{f.title}: {f.detail}"[:800]
             text = redact_for_embedding(summary)
             texts.append(text)

@@ -4,14 +4,14 @@ from contextlib import asynccontextmanager
 
 import httpx
 import redis.asyncio as redis
+from codereview_common.db.session import create_engine, create_session_factory, init_db
+from codereview_common.rag.pinecone_service import PineconeMemoryService
+from codereview_common.review.pipeline import RealtimeReviewPipeline
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from codereview_api.routers import eval_router, health, memory, metrics, reviews, webhooks
 from codereview_api.settings import get_settings
-from codereview_common.db.session import create_engine, create_session_factory, init_db
-from codereview_common.rag.pinecone_service import PineconeMemoryService
-from codereview_common.review.pipeline import RealtimeReviewPipeline
 
 
 @asynccontextmanager
@@ -41,6 +41,7 @@ async def lifespan(app: FastAPI):
         mistral_key=settings.mistral_api_key,
         ollama_base=settings.ollama_base_url,
         gemini_key=settings.gemini_api_key,
+        xai_key=settings.xai_api_key,
         memory=app.state.memory,
     )
     yield
