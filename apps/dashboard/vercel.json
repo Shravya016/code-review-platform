@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/health", "destination": "https://code-review-api-ten.vercel.app/health" },
+    { "source": "/ready", "destination": "https://code-review-api-ten.vercel.app/ready" },
+    { "source": "/v1/:path*", "destination": "https://code-review-api-ten.vercel.app/v1/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

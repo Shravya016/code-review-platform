@@ -20,6 +20,7 @@ dist/
 # Env
 .env
 .env.local
+.env*.local
 *.pem
 # IDE
 .idea/
@@ -30,3 +31,4 @@ dist/
 # OS
 .DS_Store
 Thumbs.db
+.vercel

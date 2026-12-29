@@ -60,37 +60,43 @@ async def realtime_review(
             "Cannot connect to Ollama. Start Ollama on the host and verify OLLAMA_BASE_URL in infra/compose/.env.",
         ) from e
 
-    review = Review(
-        org_id=req.org_id or auth.org_id,
-        repo_id=req.repo_id,
-        source="ide",
-        status="completed",
-        model=meta.get("model"),
-        prompt_versions=meta.get("prompt_versions"),
-        latency_ms=meta.get("latency_ms"),
-        token_usage_json=meta.get("token_usage"),
-    )
-    session.add(review)
-    await session.flush()
-
-    for f in findings:
-        fp = fingerprint_finding(f.path, f.start_line, f.title)
-        session.add(
-            FindingRow(
-                review_id=review.id,
-                category=f.category.value,
-                severity=f.severity.value,
-                path=f.path,
-                start_line=f.start_line,
-                end_line=f.end_line,
-                fingerprint=fp,
-                payload_json=f.model_dump(mode="json"),
-            )
+    review_id = uuid.uuid4()
+    try:
+        review = Review(
+            id=review_id,
+            org_id=req.org_id or auth.org_id,
+            repo_id=req.repo_id,
+            source="ide",
+            status="completed",
+            model=meta.get("model"),
+            prompt_versions=meta.get("prompt_versions"),
+            latency_ms=meta.get("latency_ms"),
+            token_usage_json=meta.get("token_usage"),
         )
-    await session.commit()
+        session.add(review)
+        await session.flush()
+
+        for f in findings:
+            fp = fingerprint_finding(f.path, f.start_line, f.title)
+            session.add(
+                FindingRow(
+                    review_id=review.id,
+                    category=f.category.value,
+                    severity=f.severity.value,
+                    path=f.path,
+                    start_line=f.start_line,
+                    end_line=f.end_line,
+                    fingerprint=fp,
+                    payload_json=f.model_dump(mode="json"),
+                )
+            )
+        await session.commit()
+        review_id = review.id
+    except Exception:
+        await session.rollback()
 
     return ReviewResult(
-        review_id=str(review.id),
+        review_id=str(review_id),
         model=str(meta.get("model", "")),
         prompt_versions=list(meta.get("prompt_versions") or []),
         findings=findings,

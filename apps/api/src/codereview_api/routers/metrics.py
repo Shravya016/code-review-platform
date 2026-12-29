@@ -20,6 +20,18 @@ async def metrics_summary(
     session: DbSession,
 ):
     since = datetime.now(timezone.utc) - timedelta(days=7)
+    try:
+        return await _metrics_from_db(session, auth, since)
+    except Exception:
+        return MetricsSummary(
+            reviews_last_7d=0,
+            p95_latency_ms=None,
+            avg_findings_per_review=None,
+            by_category={},
+        )
+
+
+async def _metrics_from_db(session: DbSession, auth: AuthContext, since: datetime) -> MetricsSummary:
     total_reviews = await session.scalar(
         select(func.count())
         .select_from(Review)

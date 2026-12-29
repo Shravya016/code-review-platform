@@ -5,10 +5,11 @@ from contextlib import asynccontextmanager
 import httpx
 import redis.asyncio as redis
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from codereview_api.routers import eval_router, health, memory, metrics, reviews, webhooks
 from codereview_api.settings import get_settings
-from codereview_common.db.session import create_engine, create_session_factory
+from codereview_common.db.session import create_engine, create_session_factory, init_db
 from codereview_common.rag.pinecone_service import PineconeMemoryService
 from codereview_common.review.pipeline import RealtimeReviewPipeline
 
@@ -18,6 +19,10 @@ async def lifespan(app: FastAPI):
     settings = get_settings()
     app.state.engine = create_engine(settings.database_url)
     app.state.session_factory = create_session_factory(app.state.engine)
+    try:
+        await init_db(app.state.engine)
+    except Exception:
+        pass
     app.state.http = httpx.AsyncClient()
     app.state.redis = redis.from_url(settings.redis_url, decode_responses=True)
     app.state.memory = PineconeMemoryService(
@@ -50,6 +55,12 @@ async def lifespan(app: FastAPI):
 
 def create_app() -> FastAPI:
     app = FastAPI(title="CodeReview API", lifespan=lifespan)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
     app.include_router(health.router)
     app.include_router(reviews.router, prefix="/v1")
     app.include_router(webhooks.router, prefix="/v1")

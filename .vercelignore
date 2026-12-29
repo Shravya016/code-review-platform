@@ -1,0 +1,14 @@
+apps/dashboard/node_modules
+apps/dashboard/dist
+evaluation
+eval
+docs
+packages/extension
+packages/sdk-ts
+load
+.git
+.venv
+.env
+.env.local
+infra/compose/.env
+uv.lock
