@@ -1,0 +1,2 @@
+configuration,precision,recall,f1,tp,fp,fn,avg_latency_ms,median_latency_ms,min_latency_ms,max_latency_ms,p95_latency_ms,n_cases,n_failed
+Static Analysis Only,1.0,0.6666666666666666,0.8,6,0,3,0.08,0.0,0,1,,12,0

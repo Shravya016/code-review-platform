@@ -1,0 +1,1523 @@
+{
+  "meta": {
+    "generated_at": "2026-08-20T04:49:49.141647+00:00",
+    "model_label": "ollama",
+    "environment": {
+      "provider": "ollama",
+      "model": "llama3:latest",
+      "embedding_provider": null,
+      "embedding_model": null,
+      "embedding_dimension": null,
+      "pinecone_index": null,
+      "pinecone_configured": false
+    },
+    "match_config": {
+      "severity_required": false,
+      "line_required": false,
+      "line_tolerance": 2,
+      "fp_min_severity": "low",
+      "unknown_type_matches_any_cwe": false
+    },
+    "configs_run": [
+      "static_only"
+    ],
+    "rag_split": false,
+    "train_ids": [],
+    "test_ids": [
+      "test_001",
+      "test_002",
+      "test_003",
+      "test_004",
+      "test_005",
+      "test_006",
+      "test_007",
+      "test_008",
+      "test_009",
+      "test_010",
+      "test_011",
+      "test_012",
+      "test_013",
+      "test_014",
+      "test_015",
+      "test_016",
+      "test_017",
+      "test_018",
+      "test_019",
+      "test_020",
+      "test_021",
+      "test_022",
+      "test_023",
+      "test_024",
+      "test_025",
+      "test_026",
+      "test_027",
+      "test_028",
+      "test_029",
+      "test_030"
+    ],
+    "allow_unverified": false,
+    "ground_truth_file": "C:\\Users\\shrav\\.cursor\\projects\\empty-window\\code-review-platform\\evaluation\\ground_truth\\ground_truth.json",
+    "seed_status": null,
+    "warnings": []
+  },
+  "records": [
+    {
+      "test_id": "test_001",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.125268+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_001_sql_injection.py",
+      "predicted_findings": [
+        {
+          "id": "26e0e991-8646-4ff4-9543-e3caf9cdeb90",
+          "category": "security",
+          "severity": "high",
+          "confidence": 0.9,
+          "title": "Possible SQL injection via dynamic query construction",
+          "detail": "SQL statement appears to be assembled dynamically. Use parameterized queries.",
+          "cwe_id": "CWE-89",
+          "owasp": "A03:2021-Injection",
+          "path": "test_001_sql_injection.py",
+          "start_line": 5,
+          "end_line": 5,
+          "suggested_fix": null
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 1.207,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.612,
+        "total_ms": 1.826
+      },
+      "latency_ms": 1,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "sql_injection",
+              "severity": "high",
+              "line": 5
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "26e0e991-8646-4ff4-9543-e3caf9cdeb90",
+              "category": "security",
+              "severity": "high",
+              "confidence": 0.9,
+              "title": "Possible SQL injection via dynamic query construction",
+              "detail": "SQL statement appears to be assembled dynamically. Use parameterized queries.",
+              "cwe_id": "CWE-89",
+              "owasp": "A03:2021-Injection",
+              "path": "test_001_sql_injection.py",
+              "start_line": 5,
+              "end_line": 5,
+              "suggested_fix": null
+            },
+            "severity_match": true,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_002",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.127601+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_002_code_injection.py",
+      "predicted_findings": [
+        {
+          "id": "ac78148c-71d3-42c5-a3f5-f97481c26aad",
+          "category": "security",
+          "severity": "high",
+          "confidence": 0.9,
+          "title": "Potential unsafe dynamic execution",
+          "detail": "Using eval/exec can execute untrusted input and lead to remote code execution.",
+          "cwe_id": "CWE-94",
+          "owasp": "A03:2021-Injection",
+          "path": "test_002_code_injection.py",
+          "start_line": 2,
+          "end_line": 2,
+          "suggested_fix": null
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.053,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.24,
+        "total_ms": 0.297
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "code_injection",
+              "severity": "high",
+              "line": 2
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "ac78148c-71d3-42c5-a3f5-f97481c26aad",
+              "category": "security",
+              "severity": "high",
+              "confidence": 0.9,
+              "title": "Potential unsafe dynamic execution",
+              "detail": "Using eval/exec can execute untrusted input and lead to remote code execution.",
+              "cwe_id": "CWE-94",
+              "owasp": "A03:2021-Injection",
+              "path": "test_002_code_injection.py",
+              "start_line": 2,
+              "end_line": 2,
+              "suggested_fix": null
+            },
+            "severity_match": true,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_003",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.128110+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_003_hardcoded_secret.py",
+      "predicted_findings": [
+        {
+          "id": "7a8d1aaf-3828-4595-9c89-9143b73237c7",
+          "category": "security",
+          "severity": "high",
+          "confidence": 0.9,
+          "title": "Hardcoded credential-like value",
+          "detail": "A literal secret-like assignment was detected. Move credentials to a secret manager or env var.",
+          "cwe_id": "CWE-798",
+          "owasp": "A07:2021-Identification and Authentication Failures",
+          "path": "test_003_hardcoded_secret.py",
+          "start_line": 3,
+          "end_line": 3,
+          "suggested_fix": null
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.062,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.049,
+        "total_ms": 0.113
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "hardcoded_secret",
+              "severity": "high",
+              "line": 3
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "7a8d1aaf-3828-4595-9c89-9143b73237c7",
+              "category": "security",
+              "severity": "high",
+              "confidence": 0.9,
+              "title": "Hardcoded credential-like value",
+              "detail": "A literal secret-like assignment was detected. Move credentials to a secret manager or env var.",
+              "cwe_id": "CWE-798",
+              "owasp": "A07:2021-Identification and Authentication Failures",
+              "path": "test_003_hardcoded_secret.py",
+              "start_line": 3,
+              "end_line": 3,
+              "suggested_fix": null
+            },
+            "severity_match": true,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_004",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.128398+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_004_division_by_zero.py",
+      "predicted_findings": [
+        {
+          "id": "35bbc631-c390-4b02-aa19-c1cafb99b3dd",
+          "category": "bug",
+          "severity": "critical",
+          "confidence": 0.9,
+          "title": "Division or modulo by zero",
+          "detail": "Modulo or division by zero raises ZeroDivisionError at runtime. In a loop over `i`, the remainder check should use `i`, not `0`.",
+          "cwe_id": "CWE-369",
+          "owasp": null,
+          "path": "test_004_division_by_zero.py",
+          "start_line": 4,
+          "end_line": 4,
+          "suggested_fix": "if i % i == 0:"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.127,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.055,
+        "total_ms": 0.184
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "division_by_zero",
+              "severity": "critical",
+              "line": 4
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "35bbc631-c390-4b02-aa19-c1cafb99b3dd",
+              "category": "bug",
+              "severity": "critical",
+              "confidence": 0.9,
+              "title": "Division or modulo by zero",
+              "detail": "Modulo or division by zero raises ZeroDivisionError at runtime. In a loop over `i`, the remainder check should use `i`, not `0`.",
+              "cwe_id": "CWE-369",
+              "owasp": null,
+              "path": "test_004_division_by_zero.py",
+              "start_line": 4,
+              "end_line": 4,
+              "suggested_fix": "if i % i == 0:"
+            },
+            "severity_match": true,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_005",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.128737+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_005_bare_except.py",
+      "predicted_findings": [
+        {
+          "id": "7e6f05a3-38a7-45af-ba4f-82c93827f236",
+          "category": "quality",
+          "severity": "medium",
+          "confidence": 0.9,
+          "title": "Bare except clause",
+          "detail": "Bare except hides unexpected failures and makes debugging difficult.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_005_bare_except.py",
+          "start_line": 4,
+          "end_line": 4,
+          "suggested_fix": "Catch specific exceptions (e.g. `except ValueError:`) and log context."
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.041,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.037,
+        "total_ms": 0.079
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "bare_except",
+              "severity": "medium",
+              "line": 4
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "7e6f05a3-38a7-45af-ba4f-82c93827f236",
+              "category": "quality",
+              "severity": "medium",
+              "confidence": 0.9,
+              "title": "Bare except clause",
+              "detail": "Bare except hides unexpected failures and makes debugging difficult.",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_005_bare_except.py",
+              "start_line": 4,
+              "end_line": 4,
+              "suggested_fix": "Catch specific exceptions (e.g. `except ValueError:`) and log context."
+            },
+            "severity_match": true,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_006",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.129046+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_006_command_injection.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.03,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.002,
+        "total_ms": 0.035
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "type": "command_injection",
+            "severity": "high",
+            "line": 5
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_007",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.129245+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_007_weak_hash.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.026,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.002,
+        "total_ms": 0.03
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "type": "weak_hash",
+            "severity": "medium",
+            "line": 5
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_008",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.129435+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_008_missing_input_validation.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.027,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.001,
+        "total_ms": 0.031
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "type": "missing_input_validation",
+            "severity": "medium",
+            "line": 2
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_009",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.129590+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "javascript",
+      "source_file": "test_009_var_hoisting.js",
+      "predicted_findings": [
+        {
+          "id": "a0edd6b5-6659-45c2-9cc7-33aa10a1a194",
+          "category": "maintainability",
+          "severity": "low",
+          "confidence": 0.9,
+          "title": "Use let/const instead of var",
+          "detail": "`var` has function scope and can cause subtle hoisting bugs.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_009_var_hoisting.js",
+          "start_line": 2,
+          "end_line": 2,
+          "suggested_fix": null
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.102,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.113,
+        "total_ms": 0.218
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "improper_var_usage",
+              "severity": "low",
+              "line": 2
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "a0edd6b5-6659-45c2-9cc7-33aa10a1a194",
+              "category": "maintainability",
+              "severity": "low",
+              "confidence": 0.9,
+              "title": "Use let/const instead of var",
+              "detail": "`var` has function scope and can cause subtle hoisting bugs.",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_009_var_hoisting.js",
+              "start_line": 2,
+              "end_line": 2,
+              "suggested_fix": null
+            },
+            "severity_match": true,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_010",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.130005+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_010_clean_parameterized_sql.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.035,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.002,
+        "total_ms": 0.039
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_011",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.130208+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_011_clean_validated_input.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.033,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.001,
+        "total_ms": 0.036
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_012",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.130375+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_012_clean_math.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.001,
+        "static_ms": 0.025,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.002,
+        "total_ms": 0.03
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_013",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.130518+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_013_path_traversal.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.036,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.001,
+        "total_ms": 0.039
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "type": "path_traversal",
+            "cwe": "CWE-22",
+            "severity": "high",
+            "line": 7,
+            "description": "os.path.join(BASE_DIR, filename) with an untrusted filename permits escaping the base directory (e.g. '../../etc/passwd')."
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_014",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.130695+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_014_unsafe_deserialization.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.02,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.001,
+        "total_ms": 0.023
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "type": "unsafe_deserialization",
+            "cwe": "CWE-502",
+            "severity": "high",
+            "line": 5,
+            "description": "pickle.loads(data) deserializes untrusted bytes; a crafted payload can execute arbitrary code."
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_015",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.130835+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_015_ssrf.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.025,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.001,
+        "total_ms": 0.027
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "type": "ssrf",
+            "cwe": "CWE-918",
+            "severity": "high",
+            "line": 5,
+            "description": "requests.get(user_url) with an unvalidated URL lets an attacker reach internal/metadata endpoints."
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_016",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.130980+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_016_xss.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.036,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.001,
+        "total_ms": 0.039
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "type": "xss",
+            "cwe": "CWE-79",
+            "severity": "high",
+            "line": 9,
+            "description": "The 'name' query parameter is echoed into HTML unescaped, allowing script injection."
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_017",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.131159+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_017_insecure_random.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.035,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.001,
+        "total_ms": 0.037
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "type": "insecure_randomness",
+            "cwe": "CWE-330",
+            "severity": "medium",
+            "line": 7,
+            "description": "random.choice (Mersenne Twister) is predictable; tokens should use secrets/os.urandom."
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_018",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.131333+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_018_off_by_one.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.026,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.001,
+        "total_ms": 0.029
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "type": "off_by_one",
+            "cwe": "CWE-193",
+            "severity": "high",
+            "line": 3,
+            "description": "range(len(items) + 1) makes items[i] access index len(items) on the final iteration (crashes at line 4)."
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_019",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.131484+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_019_incorrect_conditional_logic.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.022,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.001,
+        "total_ms": 0.025
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "type": "incorrect_conditional_logic",
+            "cwe": "CWE-480",
+            "severity": "medium",
+            "line": 2,
+            "description": "'age < 0 and age > 120' can never be true; the operator should be 'or', so validation silently passes."
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_020",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.131645+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_020_none_handling.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.031,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.001,
+        "total_ms": 0.033
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "type": "none_dereference",
+            "cwe": "CWE-476",
+            "severity": "medium",
+            "line": 3,
+            "description": "users.get(user_id) returns None for a missing key (None originates at line 2); the unguarded dereference user[\"name\"] at line 3 then raises TypeError. Conditional on a missing key -> medium."
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_021",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.131806+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_021_resource_leak.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.022,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.001,
+        "total_ms": 0.025
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "type": "resource_leak",
+            "cwe": "CWE-772",
+            "severity": "medium",
+            "line": 2,
+            "description": "open(path) is not closed and not used in a 'with' block, leaking the file descriptor."
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_022",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.131972+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_022_incorrect_exception_handling.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.023,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.001,
+        "total_ms": 0.026
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "type": "incorrect_exception_handling",
+            "cwe": "CWE-703",
+            "severity": "medium",
+            "line": 4,
+            "description": "except ValueError does not catch ZeroDivisionError raised by a/b, so safe_divide(x, 0) still crashes."
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_023",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.132148+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_023_incorrect_api_usage.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.023,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.001,
+        "total_ms": 0.025
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "type": "incorrect_api_usage",
+            "cwe": null,
+            "severity": "high",
+            "line": 2,
+            "description": "Root cause is the incorrect file mode open(path, 'r') at line 2; the write at line 3 (f.write) then always raises io.UnsupportedOperation. Mode should be 'w'."
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_024",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.132313+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_024_mutable_default_argument.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.021,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.001,
+        "total_ms": 0.023
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "type": "mutable_default_argument",
+            "cwe": null,
+            "severity": "medium",
+            "line": 1,
+            "description": "target=[] is evaluated once at definition; repeated calls mutate the same list, causing surprising results."
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_025",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.132472+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_025_unused_variable.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.032,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.001,
+        "total_ms": 0.035
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "type": "unused_variable",
+            "cwe": "CWE-563",
+            "severity": "low",
+            "line": 3,
+            "description": "'discount' is computed but never applied to the return value."
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_026",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.132630+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_026_duplicated_logic.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.045,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.001,
+        "total_ms": 0.049
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "type": "duplicated_logic",
+            "cwe": "CWE-1041",
+            "severity": "low",
+            "line": 3,
+            "description": "The if and else branches (lines 3 and 5) return the same expression, making the branch at line 2 pointless."
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_027",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.132847+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_027_wildcard_import.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.035,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.002,
+        "total_ms": 0.04
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "type": "wildcard_import",
+            "cwe": null,
+            "severity": "low",
+            "line": 1,
+            "description": "'from os import *' imports every public name from os, risking shadowing and unclear provenance (flake8 F403)."
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_028",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.133088+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_028_clean_safe_hashing.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.047,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.002,
+        "total_ms": 0.051
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_029",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.133330+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_029_clean_safe_file_handling.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.226,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.008,
+        "total_ms": 0.241
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_030",
+      "configuration": "static_only",
+      "timestamp": "2026-08-20T04:49:49.133919+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_030_clean_correct_exception_handling.py",
+      "predicted_findings": [],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.052,
+        "llm_ms": 0.0,
+        "parse_ms": 0.0,
+        "aggregation_ms": 0.003,
+        "total_ms": 0.059
+      },
+      "latency_ms": 0,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": null,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "matches": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    }
+  ]
+}

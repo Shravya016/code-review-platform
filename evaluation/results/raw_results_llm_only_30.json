@@ -1,0 +1,2295 @@
+{
+  "meta": {
+    "generated_at": "2026-08-20T05:13:25.678607+00:00",
+    "model_label": "ollama",
+    "environment": {
+      "provider": "ollama",
+      "model": "llama3:latest",
+      "embedding_provider": null,
+      "embedding_model": null,
+      "embedding_dimension": null,
+      "pinecone_index": null,
+      "pinecone_configured": false
+    },
+    "match_config": {
+      "severity_required": false,
+      "line_required": false,
+      "line_tolerance": 2,
+      "fp_min_severity": "low",
+      "unknown_type_matches_any_cwe": false
+    },
+    "configs_run": [
+      "llm_only"
+    ],
+    "rag_split": false,
+    "train_ids": [],
+    "test_ids": [
+      "test_001",
+      "test_002",
+      "test_003",
+      "test_004",
+      "test_005",
+      "test_006",
+      "test_007",
+      "test_008",
+      "test_009",
+      "test_010",
+      "test_011",
+      "test_012",
+      "test_013",
+      "test_014",
+      "test_015",
+      "test_016",
+      "test_017",
+      "test_018",
+      "test_019",
+      "test_020",
+      "test_021",
+      "test_022",
+      "test_023",
+      "test_024",
+      "test_025",
+      "test_026",
+      "test_027",
+      "test_028",
+      "test_029",
+      "test_030"
+    ],
+    "allow_unverified": false,
+    "ground_truth_file": "C:\\Users\\shrav\\.cursor\\projects\\empty-window\\code-review-platform\\evaluation\\ground_truth\\ground_truth.json",
+    "seed_status": null,
+    "warnings": []
+  },
+  "records": [
+    {
+      "test_id": "test_001",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T04:55:51.735889+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_001_sql_injection.py",
+      "predicted_findings": [
+        {
+          "id": "ca700532-e410-462b-9cf8-ec3021a082ec",
+          "category": "security",
+          "severity": "high",
+          "confidence": 0.7,
+          "title": "SQL Injection Vulnerability",
+          "detail": "The user_id variable is concatenated with the SQL query, allowing an attacker to inject arbitrary SQL code.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_001_sql_injection.py",
+          "start_line": 4,
+          "end_line": 4,
+          "suggested_fix": "query = &#39;SELECT * FROM users WHERE id = ?&#39;&#x3B;&#x3B;return conn.execute(query, (user_id,)).fetchone()"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 44470.627,
+        "parse_ms": 1.714,
+        "aggregation_ms": 1.545,
+        "total_ms": 44479.363
+      },
+      "latency_ms": 44479,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "sql_injection",
+              "severity": "high",
+              "line": 5
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "ca700532-e410-462b-9cf8-ec3021a082ec",
+              "category": "security",
+              "severity": "high",
+              "confidence": 0.7,
+              "title": "SQL Injection Vulnerability",
+              "detail": "The user_id variable is concatenated with the SQL query, allowing an attacker to inject arbitrary SQL code.",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_001_sql_injection.py",
+              "start_line": 4,
+              "end_line": 4,
+              "suggested_fix": "query = &#39;SELECT * FROM users WHERE id = ?&#39;&#x3B;&#x3B;return conn.execute(query, (user_id,)).fetchone()"
+            },
+            "severity_match": true,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_002",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T04:56:36.215969+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_002_code_injection.py",
+      "predicted_findings": [
+        {
+          "id": "5fdeaa36-e0d5-472c-bf06-9069fdce11c1",
+          "category": "security",
+          "severity": "high",
+          "confidence": 0.7,
+          "title": "Code Injection Vulnerability",
+          "detail": "The `eval` function is used to evaluate user-provided code, which can lead to code injection attacks.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_002_code_injection.py",
+          "start_line": 2,
+          "end_line": 2,
+          "suggested_fix": "result = compile(expr, '<string>', 'eval').eval()"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.001,
+        "static_ms": 0.0,
+        "llm_ms": 28025.626,
+        "parse_ms": 0.192,
+        "aggregation_ms": 0.147,
+        "total_ms": 28026.28
+      },
+      "latency_ms": 28026,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "code_injection",
+              "severity": "high",
+              "line": 2
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "5fdeaa36-e0d5-472c-bf06-9069fdce11c1",
+              "category": "security",
+              "severity": "high",
+              "confidence": 0.7,
+              "title": "Code Injection Vulnerability",
+              "detail": "The `eval` function is used to evaluate user-provided code, which can lead to code injection attacks.",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_002_code_injection.py",
+              "start_line": 2,
+              "end_line": 2,
+              "suggested_fix": "result = compile(expr, '<string>', 'eval').eval()"
+            },
+            "severity_match": true,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_003",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T04:57:04.242888+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_003_hardcoded_secret.py",
+      "predicted_findings": [
+        {
+          "id": "a3fc8c94-266a-4dfd-910b-b7bec73ba0f8",
+          "category": "security",
+          "severity": "high",
+          "confidence": 0.7,
+          "title": "Hardcoded Secret",
+          "detail": "The API key is hardcoded and exposed to unauthorized access.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_003_hardcoded_secret.py",
+          "start_line": 2,
+          "end_line": 2,
+          "suggested_fix": "api_key = os.environ.get('API_KEY')"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 35270.169,
+        "parse_ms": 0.331,
+        "aggregation_ms": 0.103,
+        "total_ms": 35270.945
+      },
+      "latency_ms": 35270,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "hardcoded_secret",
+              "severity": "high",
+              "line": 3
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "a3fc8c94-266a-4dfd-910b-b7bec73ba0f8",
+              "category": "security",
+              "severity": "high",
+              "confidence": 0.7,
+              "title": "Hardcoded Secret",
+              "detail": "The API key is hardcoded and exposed to unauthorized access.",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_003_hardcoded_secret.py",
+              "start_line": 2,
+              "end_line": 2,
+              "suggested_fix": "api_key = os.environ.get('API_KEY')"
+            },
+            "severity_match": true,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_004",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T04:57:39.514302+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_004_division_by_zero.py",
+      "predicted_findings": [
+        {
+          "id": "a512ab1e-85fe-439e-8048-98dcbaa027ba",
+          "category": "bug",
+          "severity": "high",
+          "confidence": 0.7,
+          "title": "Division by Zero",
+          "detail": "The condition `i % 0 == 0` will always raise a ZeroDivisionError.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_004_division_by_zero.py",
+          "start_line": 4,
+          "end_line": 4,
+          "suggested_fix": "if i % 2 == 0:"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 29763.706,
+        "parse_ms": 0.118,
+        "aggregation_ms": 0.083,
+        "total_ms": 29764.25
+      },
+      "latency_ms": 29764,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "division_by_zero",
+              "severity": "critical",
+              "line": 4
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "a512ab1e-85fe-439e-8048-98dcbaa027ba",
+              "category": "bug",
+              "severity": "high",
+              "confidence": 0.7,
+              "title": "Division by Zero",
+              "detail": "The condition `i % 0 == 0` will always raise a ZeroDivisionError.",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_004_division_by_zero.py",
+              "start_line": 4,
+              "end_line": 4,
+              "suggested_fix": "if i % 2 == 0:"
+            },
+            "severity_match": false,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_005",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T04:58:09.278992+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_005_bare_except.py",
+      "predicted_findings": [
+        {
+          "id": "756e8c5f-47c1-4fb1-8201-c0eab0a84fc7",
+          "category": "quality",
+          "severity": "medium",
+          "confidence": 0.7,
+          "title": "Inadequate Exception Handling",
+          "detail": "The catch-all exception handler may swallow unexpected exceptions, making it difficult to diagnose and debug issues.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_005_bare_except.py",
+          "start_line": 3,
+          "end_line": 3,
+          "suggested_fix": "except ValueError as e:\n    return None\nexcept Exception as e:\n    raise"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 31543.17,
+        "parse_ms": 0.142,
+        "aggregation_ms": 0.348,
+        "total_ms": 31543.936
+      },
+      "latency_ms": 31543,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "bare_except",
+              "severity": "medium",
+              "line": 4
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "756e8c5f-47c1-4fb1-8201-c0eab0a84fc7",
+              "category": "quality",
+              "severity": "medium",
+              "confidence": 0.7,
+              "title": "Inadequate Exception Handling",
+              "detail": "The catch-all exception handler may swallow unexpected exceptions, making it difficult to diagnose and debug issues.",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_005_bare_except.py",
+              "start_line": 3,
+              "end_line": 3,
+              "suggested_fix": "except ValueError as e:\n    return None\nexcept Exception as e:\n    raise"
+            },
+            "severity_match": true,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_006",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T04:58:40.823448+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_006_command_injection.py",
+      "predicted_findings": [
+        {
+          "id": "c25f6c2d-52a9-488e-adba-bdbd0d3f02c7",
+          "category": "security",
+          "severity": "high",
+          "confidence": 0.7,
+          "title": "Command Injection",
+          "detail": "The `os.system` function is vulnerable to command injection due to the lack of proper sanitization of user-input data.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_006_command_injection.py",
+          "start_line": 4,
+          "end_line": 4,
+          "suggested_fix": "os.system(f\"ping {host}\")"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.001,
+        "static_ms": 0.0,
+        "llm_ms": 36142.707,
+        "parse_ms": 0.142,
+        "aggregation_ms": 0.097,
+        "total_ms": 36143.331
+      },
+      "latency_ms": 36143,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "command_injection",
+              "severity": "high",
+              "line": 5
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "c25f6c2d-52a9-488e-adba-bdbd0d3f02c7",
+              "category": "security",
+              "severity": "high",
+              "confidence": 0.7,
+              "title": "Command Injection",
+              "detail": "The `os.system` function is vulnerable to command injection due to the lack of proper sanitization of user-input data.",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_006_command_injection.py",
+              "start_line": 4,
+              "end_line": 4,
+              "suggested_fix": "os.system(f\"ping {host}\")"
+            },
+            "severity_match": true,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_007",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T04:59:16.967207+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_007_weak_hash.py",
+      "predicted_findings": [
+        {
+          "id": "516e9c12-a7e0-460e-a2e9-bc73fd9e703b",
+          "category": "security",
+          "severity": "high",
+          "confidence": 0.7,
+          "title": "Weak Hash Function",
+          "detail": "The use of MD5 for password hashing is insecure and should be avoided.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_007_weak_hash.py",
+          "start_line": 3,
+          "end_line": 3,
+          "suggested_fix": "return hashlib.sha256(password.encode()).hexdigest()"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 28954.969,
+        "parse_ms": 0.131,
+        "aggregation_ms": 0.114,
+        "total_ms": 28955.525
+      },
+      "latency_ms": 28955,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "weak_hash",
+              "severity": "medium",
+              "line": 5
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "516e9c12-a7e0-460e-a2e9-bc73fd9e703b",
+              "category": "security",
+              "severity": "high",
+              "confidence": 0.7,
+              "title": "Weak Hash Function",
+              "detail": "The use of MD5 for password hashing is insecure and should be avoided.",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_007_weak_hash.py",
+              "start_line": 3,
+              "end_line": 3,
+              "suggested_fix": "return hashlib.sha256(password.encode()).hexdigest()"
+            },
+            "severity_match": false,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_008",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T04:59:45.923263+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_008_missing_input_validation.py",
+      "predicted_findings": [
+        {
+          "id": "aa1f09d8-de43-41c2-9d00-0119b23bfa39",
+          "category": "security",
+          "severity": "high",
+          "confidence": 0.7,
+          "title": "Unvalidated User Input",
+          "detail": "The `input` function is used to read user input without any validation, allowing for potential injection attacks.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_008_missing_input_validation.py",
+          "start_line": 2,
+          "end_line": 2,
+          "suggested_fix": "age = int(input('Enter your age: '))"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 33504.341,
+        "parse_ms": 0.112,
+        "aggregation_ms": 0.123,
+        "total_ms": 33505.019
+      },
+      "latency_ms": 33505,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "missing_input_validation",
+              "severity": "medium",
+              "line": 2
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "aa1f09d8-de43-41c2-9d00-0119b23bfa39",
+              "category": "security",
+              "severity": "high",
+              "confidence": 0.7,
+              "title": "Unvalidated User Input",
+              "detail": "The `input` function is used to read user input without any validation, allowing for potential injection attacks.",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_008_missing_input_validation.py",
+              "start_line": 2,
+              "end_line": 2,
+              "suggested_fix": "age = int(input('Enter your age: '))"
+            },
+            "severity_match": false,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_009",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:00:19.428655+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "javascript",
+      "source_file": "test_009_var_hoisting.js",
+      "predicted_findings": [
+        {
+          "id": "52315017-ee4d-4885-8fba-9955ce075929",
+          "category": "quality",
+          "severity": "medium",
+          "confidence": 0.7,
+          "title": "Inconsistent Variable Declaration",
+          "detail": "The `var` keyword is used for both block-scoped and function-scoped variables. This can lead to unexpected behavior and is generally considered bad practice.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_009_var_hoisting.js",
+          "start_line": 2,
+          "end_line": 2,
+          "suggested_fix": "let sum = 0;"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 35889.661,
+        "parse_ms": 0.149,
+        "aggregation_ms": 0.136,
+        "total_ms": 35890.267
+      },
+      "latency_ms": 35890,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "improper_var_usage",
+              "severity": "low",
+              "line": 2
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "52315017-ee4d-4885-8fba-9955ce075929",
+              "category": "quality",
+              "severity": "medium",
+              "confidence": 0.7,
+              "title": "Inconsistent Variable Declaration",
+              "detail": "The `var` keyword is used for both block-scoped and function-scoped variables. This can lead to unexpected behavior and is generally considered bad practice.",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_009_var_hoisting.js",
+              "start_line": 2,
+              "end_line": 2,
+              "suggested_fix": "let sum = 0;"
+            },
+            "severity_match": false,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_010",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:00:55.319382+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_010_clean_parameterized_sql.py",
+      "predicted_findings": [
+        {
+          "id": "5c4cab5d-413d-4503-bd41-1167fe9c560a",
+          "category": "security",
+          "severity": "high",
+          "confidence": 0.7,
+          "title": "SQL Injection Vulnerability",
+          "detail": "The user_id parameter is not properly sanitized and can be used to inject arbitrary SQL code.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_010_clean_parameterized_sql.py",
+          "start_line": 3,
+          "end_line": 3,
+          "suggested_fix": "cursor = conn.execute('SELECT * FROM users WHERE id = %s', (user_id,))\n"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 38133.179,
+        "parse_ms": 0.152,
+        "aggregation_ms": 0.117,
+        "total_ms": 38133.826
+      },
+      "latency_ms": 38133,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "match_detail": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "matches": [],
+        "false_positives": [
+          {
+            "id": "5c4cab5d-413d-4503-bd41-1167fe9c560a",
+            "category": "security",
+            "severity": "high",
+            "confidence": 0.7,
+            "title": "SQL Injection Vulnerability",
+            "detail": "The user_id parameter is not properly sanitized and can be used to inject arbitrary SQL code.",
+            "cwe_id": null,
+            "owasp": null,
+            "path": "test_010_clean_parameterized_sql.py",
+            "start_line": 3,
+            "end_line": 3,
+            "suggested_fix": "cursor = conn.execute('SELECT * FROM users WHERE id = %s', (user_id,))\n"
+          }
+        ],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_011",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:01:33.453761+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_011_clean_validated_input.py",
+      "predicted_findings": [
+        {
+          "id": "68141849-a8f6-4d1e-b15f-259fd28014d3",
+          "category": "security",
+          "severity": "high",
+          "confidence": 0.7,
+          "title": "Insecure User Input",
+          "detail": "The `input` function is used to read user input without proper validation, allowing for potential injection attacks.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_011_clean_validated_input.py",
+          "start_line": 2,
+          "end_line": 2,
+          "suggested_fix": "age = int(input('Enter your age: ')) if input().strip().isdigit() else None"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 46792.973,
+        "parse_ms": 0.257,
+        "aggregation_ms": 0.144,
+        "total_ms": 46793.837
+      },
+      "latency_ms": 46793,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "match_detail": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "matches": [],
+        "false_positives": [
+          {
+            "id": "68141849-a8f6-4d1e-b15f-259fd28014d3",
+            "category": "security",
+            "severity": "high",
+            "confidence": 0.7,
+            "title": "Insecure User Input",
+            "detail": "The `input` function is used to read user input without proper validation, allowing for potential injection attacks.",
+            "cwe_id": null,
+            "owasp": null,
+            "path": "test_011_clean_validated_input.py",
+            "start_line": 2,
+            "end_line": 2,
+            "suggested_fix": "age = int(input('Enter your age: ')) if input().strip().isdigit() else None"
+          }
+        ],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_012",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:02:20.248108+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_012_clean_math.py",
+      "predicted_findings": [
+        {
+          "id": "46a35e77-007e-41b4-9f22-86810b0ac558",
+          "category": "security",
+          "severity": "medium",
+          "confidence": 0.7,
+          "title": "Insecure Default Value",
+          "detail": "The default return value of 0.0 may lead to unexpected results when averaging an empty list.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_012_clean_math.py",
+          "start_line": 3,
+          "end_line": 3,
+          "suggested_fix": "return None\n"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 37440.802,
+        "parse_ms": 0.319,
+        "aggregation_ms": 0.172,
+        "total_ms": 37441.681
+      },
+      "latency_ms": 37441,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "match_detail": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "matches": [],
+        "false_positives": [
+          {
+            "id": "46a35e77-007e-41b4-9f22-86810b0ac558",
+            "category": "security",
+            "severity": "medium",
+            "confidence": 0.7,
+            "title": "Insecure Default Value",
+            "detail": "The default return value of 0.0 may lead to unexpected results when averaging an empty list.",
+            "cwe_id": null,
+            "owasp": null,
+            "path": "test_012_clean_math.py",
+            "start_line": 3,
+            "end_line": 3,
+            "suggested_fix": "return None\n"
+          }
+        ],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_013",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:02:57.690387+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_013_path_traversal.py",
+      "predicted_findings": [
+        {
+          "id": "98c65d42-a6a8-434a-852a-38e7a251b325",
+          "category": "security",
+          "severity": "high",
+          "confidence": 0.7,
+          "title": "Path Traversal Vulnerability",
+          "detail": "The `read_upload` function does not validate the `filename` parameter, allowing an attacker to traverse the file system and access arbitrary files.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_013_path_traversal.py",
+          "start_line": 4,
+          "end_line": 4,
+          "suggested_fix": "path = os.path.join(BASE_DIR, os.path.basename(filename))\n"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 38222.195,
+        "parse_ms": 0.111,
+        "aggregation_ms": 0.083,
+        "total_ms": 38222.931
+      },
+      "latency_ms": 38222,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "path_traversal",
+              "cwe": "CWE-22",
+              "severity": "high",
+              "line": 7,
+              "description": "os.path.join(BASE_DIR, filename) with an untrusted filename permits escaping the base directory (e.g. '../../etc/passwd')."
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "98c65d42-a6a8-434a-852a-38e7a251b325",
+              "category": "security",
+              "severity": "high",
+              "confidence": 0.7,
+              "title": "Path Traversal Vulnerability",
+              "detail": "The `read_upload` function does not validate the `filename` parameter, allowing an attacker to traverse the file system and access arbitrary files.",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_013_path_traversal.py",
+              "start_line": 4,
+              "end_line": 4,
+              "suggested_fix": "path = os.path.join(BASE_DIR, os.path.basename(filename))\n"
+            },
+            "severity_match": true,
+            "line_within_tolerance": false
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_014",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:03:35.913756+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_014_unsafe_deserialization.py",
+      "predicted_findings": [
+        {
+          "id": "f352a358-0d41-482d-80a9-c545c48c53c4",
+          "category": "security",
+          "severity": "high",
+          "confidence": 0.7,
+          "title": "Unsecure Deserialization",
+          "detail": "The use of pickle.loads() for deserialization is insecure and can lead to arbitrary code execution.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_014_unsafe_deserialization.py",
+          "start_line": 3,
+          "end_line": 3,
+          "suggested_fix": "import jsonnose\nreturn jsonnose.loads(data)"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 32572.887,
+        "parse_ms": 0.198,
+        "aggregation_ms": 0.197,
+        "total_ms": 32573.764
+      },
+      "latency_ms": 32573,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [
+          {
+            "id": "f352a358-0d41-482d-80a9-c545c48c53c4",
+            "category": "security",
+            "severity": "high",
+            "confidence": 0.7,
+            "title": "Unsecure Deserialization",
+            "detail": "The use of pickle.loads() for deserialization is insecure and can lead to arbitrary code execution.",
+            "cwe_id": null,
+            "owasp": null,
+            "path": "test_014_unsafe_deserialization.py",
+            "start_line": 3,
+            "end_line": 3,
+            "suggested_fix": "import jsonnose\nreturn jsonnose.loads(data)"
+          }
+        ],
+        "false_negatives": [
+          {
+            "type": "unsafe_deserialization",
+            "cwe": "CWE-502",
+            "severity": "high",
+            "line": 5,
+            "description": "pickle.loads(data) deserializes untrusted bytes; a crafted payload can execute arbitrary code."
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_015",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:04:08.488153+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_015_ssrf.py",
+      "predicted_findings": [
+        {
+          "id": "d11855b7-da24-4a85-a94b-9c41877eea76",
+          "category": "security",
+          "severity": "high",
+          "confidence": 0.7,
+          "title": "SSRF Vulnerability",
+          "detail": "The `requests.get` call is vulnerable to Server-Side Request Forgery (SSRF) as it allows an attacker to manipulate the request URL.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_015_ssrf.py",
+          "start_line": 3,
+          "end_line": 3,
+          "suggested_fix": "response = requests.get('https://example.com' + user_url)"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.001,
+        "static_ms": 0.0,
+        "llm_ms": 35873.3,
+        "parse_ms": 0.169,
+        "aggregation_ms": 0.143,
+        "total_ms": 35874.168
+      },
+      "latency_ms": 35874,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "ssrf",
+              "cwe": "CWE-918",
+              "severity": "high",
+              "line": 5,
+              "description": "requests.get(user_url) with an unvalidated URL lets an attacker reach internal/metadata endpoints."
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "d11855b7-da24-4a85-a94b-9c41877eea76",
+              "category": "security",
+              "severity": "high",
+              "confidence": 0.7,
+              "title": "SSRF Vulnerability",
+              "detail": "The `requests.get` call is vulnerable to Server-Side Request Forgery (SSRF) as it allows an attacker to manipulate the request URL.",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_015_ssrf.py",
+              "start_line": 3,
+              "end_line": 3,
+              "suggested_fix": "response = requests.get('https://example.com' + user_url)"
+            },
+            "severity_match": true,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_016",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:04:44.362852+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_016_xss.py",
+      "predicted_findings": [
+        {
+          "id": "df54255b-c058-4f16-a75c-8620b48290bd",
+          "category": "quality",
+          "severity": "info",
+          "confidence": 0.5,
+          "title": "Model returned unstructured review text",
+          "detail": "{\"findings\": [\n  {\n    \"title\": \"XSS Vulnerability\",\n    \"detail\": \"The `greet` function concatenates user input without proper encoding, allowing for cross-site scripting attacks.\",\n    \"category\": \"security\",\n    \"severity\": \"high\",\n    \"start_line\": 7,\n    \"end_line\": 7,\n    \"suggested_fix\": \"return '<h1>Hello ' + request.args.get('name', '').encode('utf-8').decode('ascii', 'replace'). + '</h1>'\"\n  }\n]}",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_016_xss.py",
+          "start_line": null,
+          "end_line": null,
+          "suggested_fix": null
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 40856.644,
+        "parse_ms": 0.19,
+        "aggregation_ms": 0.154,
+        "total_ms": 40857.387
+      },
+      "latency_ms": 40857,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "xss",
+              "cwe": "CWE-79",
+              "severity": "high",
+              "line": 9,
+              "description": "The 'name' query parameter is echoed into HTML unescaped, allowing script injection."
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "df54255b-c058-4f16-a75c-8620b48290bd",
+              "category": "quality",
+              "severity": "info",
+              "confidence": 0.5,
+              "title": "Model returned unstructured review text",
+              "detail": "{\"findings\": [\n  {\n    \"title\": \"XSS Vulnerability\",\n    \"detail\": \"The `greet` function concatenates user input without proper encoding, allowing for cross-site scripting attacks.\",\n    \"category\": \"security\",\n    \"severity\": \"high\",\n    \"start_line\": 7,\n    \"end_line\": 7,\n    \"suggested_fix\": \"return '<h1>Hello ' + request.args.get('name', '').encode('utf-8').decode('ascii', 'replace'). + '</h1>'\"\n  }\n]}",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_016_xss.py",
+              "start_line": null,
+              "end_line": null,
+              "suggested_fix": null
+            },
+            "severity_match": false,
+            "line_within_tolerance": null
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_017",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:05:25.220691+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_017_insecure_random.py",
+      "predicted_findings": [
+        {
+          "id": "30732576-0444-4325-9d9d-bba8b51d4507",
+          "category": "security",
+          "severity": "high",
+          "confidence": 0.7,
+          "title": "Insecure Random Number Generation",
+          "detail": "The `random` module is not suitable for generating cryptographically secure tokens.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_017_insecure_random.py",
+          "start_line": 5,
+          "end_line": 5,
+          "suggested_fix": "import secrets\nreturn ''.join(secrets.choice(chars) for _ in range(length))"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.001,
+        "static_ms": 0.0,
+        "llm_ms": 34850.388,
+        "parse_ms": 0.159,
+        "aggregation_ms": 0.128,
+        "total_ms": 34851.188
+      },
+      "latency_ms": 34851,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [
+          {
+            "id": "30732576-0444-4325-9d9d-bba8b51d4507",
+            "category": "security",
+            "severity": "high",
+            "confidence": 0.7,
+            "title": "Insecure Random Number Generation",
+            "detail": "The `random` module is not suitable for generating cryptographically secure tokens.",
+            "cwe_id": null,
+            "owasp": null,
+            "path": "test_017_insecure_random.py",
+            "start_line": 5,
+            "end_line": 5,
+            "suggested_fix": "import secrets\nreturn ''.join(secrets.choice(chars) for _ in range(length))"
+          }
+        ],
+        "false_negatives": [
+          {
+            "type": "insecure_randomness",
+            "cwe": "CWE-330",
+            "severity": "medium",
+            "line": 7,
+            "description": "random.choice (Mersenne Twister) is predictable; tokens should use secrets/os.urandom."
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_018",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:06:00.072344+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_018_off_by_one.py",
+      "predicted_findings": [
+        {
+          "id": "d8845a3d-cebf-4d5c-8300-bcaf659656b8",
+          "category": "bug",
+          "severity": "high",
+          "confidence": 0.7,
+          "title": "Off-by-one error",
+          "detail": "The loop iterates over `range(len(items) + 1)`, which is incorrect because the last element is at `len(items) - 1`.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_018_off_by_one.py",
+          "start_line": 3,
+          "end_line": 3,
+          "suggested_fix": "for i in range(len(items)): "
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 36565.931,
+        "parse_ms": 0.122,
+        "aggregation_ms": 0.11,
+        "total_ms": 36566.547
+      },
+      "latency_ms": 36566,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [
+          {
+            "id": "d8845a3d-cebf-4d5c-8300-bcaf659656b8",
+            "category": "bug",
+            "severity": "high",
+            "confidence": 0.7,
+            "title": "Off-by-one error",
+            "detail": "The loop iterates over `range(len(items) + 1)`, which is incorrect because the last element is at `len(items) - 1`.",
+            "cwe_id": null,
+            "owasp": null,
+            "path": "test_018_off_by_one.py",
+            "start_line": 3,
+            "end_line": 3,
+            "suggested_fix": "for i in range(len(items)): "
+          }
+        ],
+        "false_negatives": [
+          {
+            "type": "off_by_one",
+            "cwe": "CWE-193",
+            "severity": "high",
+            "line": 3,
+            "description": "range(len(items) + 1) makes items[i] access index len(items) on the final iteration (crashes at line 4)."
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_019",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:06:36.639361+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_019_incorrect_conditional_logic.py",
+      "predicted_findings": [
+        {
+          "id": "585f1169-6391-4eeb-9bd0-f6793624bb72",
+          "category": "bug",
+          "severity": "high",
+          "confidence": 0.7,
+          "title": "Incorrect Conditional Logic",
+          "detail": "The condition `age < 0 and age > 120` is always False, as age cannot be both negative and greater than 120.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_019_incorrect_conditional_logic.py",
+          "start_line": 2,
+          "end_line": 2,
+          "suggested_fix": "if age >= 0 and age <= 120:\n    return False\n    return True"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 34435.555,
+        "parse_ms": 0.136,
+        "aggregation_ms": 0.116,
+        "total_ms": 34436.126
+      },
+      "latency_ms": 34436,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "incorrect_conditional_logic",
+              "cwe": "CWE-480",
+              "severity": "medium",
+              "line": 2,
+              "description": "'age < 0 and age > 120' can never be true; the operator should be 'or', so validation silently passes."
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "585f1169-6391-4eeb-9bd0-f6793624bb72",
+              "category": "bug",
+              "severity": "high",
+              "confidence": 0.7,
+              "title": "Incorrect Conditional Logic",
+              "detail": "The condition `age < 0 and age > 120` is always False, as age cannot be both negative and greater than 120.",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_019_incorrect_conditional_logic.py",
+              "start_line": 2,
+              "end_line": 2,
+              "suggested_fix": "if age >= 0 and age <= 120:\n    return False\n    return True"
+            },
+            "severity_match": false,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_020",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:07:11.076047+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_020_none_handling.py",
+      "predicted_findings": [
+        {
+          "id": "38996958-08ff-4051-912b-3f0fa930d480",
+          "category": "quality",
+          "severity": "medium",
+          "confidence": 0.7,
+          "title": "IndexError Handling",
+          "detail": "The function does not handle the case where the user_id is not found in the users dictionary.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_020_none_handling.py",
+          "start_line": 2,
+          "end_line": 2,
+          "suggested_fix": "user = users.get(user_id, {'name': ''})\nreturn user['name'].upper()"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 40638.029,
+        "parse_ms": 0.161,
+        "aggregation_ms": 0.101,
+        "total_ms": 40638.732
+      },
+      "latency_ms": 40638,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [
+          {
+            "id": "38996958-08ff-4051-912b-3f0fa930d480",
+            "category": "quality",
+            "severity": "medium",
+            "confidence": 0.7,
+            "title": "IndexError Handling",
+            "detail": "The function does not handle the case where the user_id is not found in the users dictionary.",
+            "cwe_id": null,
+            "owasp": null,
+            "path": "test_020_none_handling.py",
+            "start_line": 2,
+            "end_line": 2,
+            "suggested_fix": "user = users.get(user_id, {'name': ''})\nreturn user['name'].upper()"
+          }
+        ],
+        "false_negatives": [
+          {
+            "type": "none_dereference",
+            "cwe": "CWE-476",
+            "severity": "medium",
+            "line": 3,
+            "description": "users.get(user_id) returns None for a missing key (None originates at line 2); the unguarded dereference user[\"name\"] at line 3 then raises TypeError. Conditional on a missing key -> medium."
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_021",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:07:51.715353+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_021_resource_leak.py",
+      "predicted_findings": [
+        {
+          "id": "79c089f0-61b0-48e8-9bc7-bdc75baec67f",
+          "category": "bug",
+          "severity": "high",
+          "confidence": 0.7,
+          "title": "Resource Leak",
+          "detail": "The file object `f` is not closed, causing a resource leak.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_021_resource_leak.py",
+          "start_line": 2,
+          "end_line": 2,
+          "suggested_fix": "f.close()"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 29788.187,
+        "parse_ms": 0.139,
+        "aggregation_ms": 0.088,
+        "total_ms": 29788.788
+      },
+      "latency_ms": 29788,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "resource_leak",
+              "cwe": "CWE-772",
+              "severity": "medium",
+              "line": 2,
+              "description": "open(path) is not closed and not used in a 'with' block, leaking the file descriptor."
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "79c089f0-61b0-48e8-9bc7-bdc75baec67f",
+              "category": "bug",
+              "severity": "high",
+              "confidence": 0.7,
+              "title": "Resource Leak",
+              "detail": "The file object `f` is not closed, causing a resource leak.",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_021_resource_leak.py",
+              "start_line": 2,
+              "end_line": 2,
+              "suggested_fix": "f.close()"
+            },
+            "severity_match": false,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_022",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:08:21.504663+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_022_incorrect_exception_handling.py",
+      "predicted_findings": [
+        {
+          "id": "e19a4cb4-f8d7-43b1-9976-a72844dadd9d",
+          "category": "bug",
+          "severity": "medium",
+          "confidence": 0.7,
+          "title": "Incorrect Exception Handling",
+          "detail": "The code catches ValueError, but it's not the correct exception to catch for division by zero.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_022_incorrect_exception_handling.py",
+          "start_line": 3,
+          "end_line": 3,
+          "suggested_fix": "except ZeroDivisionError:\n    return 0"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 36373.301,
+        "parse_ms": 0.172,
+        "aggregation_ms": 0.124,
+        "total_ms": 36373.948
+      },
+      "latency_ms": 36373,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "incorrect_exception_handling",
+              "cwe": "CWE-703",
+              "severity": "medium",
+              "line": 4,
+              "description": "except ValueError does not catch ZeroDivisionError raised by a/b, so safe_divide(x, 0) still crashes."
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "e19a4cb4-f8d7-43b1-9976-a72844dadd9d",
+              "category": "bug",
+              "severity": "medium",
+              "confidence": 0.7,
+              "title": "Incorrect Exception Handling",
+              "detail": "The code catches ValueError, but it's not the correct exception to catch for division by zero.",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_022_incorrect_exception_handling.py",
+              "start_line": 3,
+              "end_line": 3,
+              "suggested_fix": "except ZeroDivisionError:\n    return 0"
+            },
+            "severity_match": true,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_023",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:08:57.879206+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_023_incorrect_api_usage.py",
+      "predicted_findings": [
+        {
+          "id": "f8788e45-17c6-4678-abc1-18def99ae109",
+          "category": "security",
+          "severity": "medium",
+          "confidence": 0.7,
+          "title": "Incorrect File Mode",
+          "detail": "The file mode 'r' does not allow writing. This may cause unexpected behavior or errors.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_023_incorrect_api_usage.py",
+          "start_line": 3,
+          "end_line": 3,
+          "suggested_fix": "with open(path, 'w') as f:"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 32110.052,
+        "parse_ms": 0.168,
+        "aggregation_ms": 0.138,
+        "total_ms": 32110.766
+      },
+      "latency_ms": 32110,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "match_detail": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "matches": [],
+        "false_positives": [
+          {
+            "id": "f8788e45-17c6-4678-abc1-18def99ae109",
+            "category": "security",
+            "severity": "medium",
+            "confidence": 0.7,
+            "title": "Incorrect File Mode",
+            "detail": "The file mode 'r' does not allow writing. This may cause unexpected behavior or errors.",
+            "cwe_id": null,
+            "owasp": null,
+            "path": "test_023_incorrect_api_usage.py",
+            "start_line": 3,
+            "end_line": 3,
+            "suggested_fix": "with open(path, 'w') as f:"
+          }
+        ],
+        "false_negatives": [
+          {
+            "type": "incorrect_api_usage",
+            "cwe": null,
+            "severity": "high",
+            "line": 2,
+            "description": "Root cause is the incorrect file mode open(path, 'r') at line 2; the write at line 3 (f.write) then always raises io.UnsupportedOperation. Mode should be 'w'."
+          }
+        ],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_024",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:09:29.990563+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_024_mutable_default_argument.py",
+      "predicted_findings": [
+        {
+          "id": "09ef815f-838e-40cc-a37a-77609ee69d50",
+          "category": "security",
+          "severity": "high",
+          "confidence": 0.7,
+          "title": "Mutable Default Argument",
+          "detail": "The default argument `target` is mutable, allowing unintended modifications.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_024_mutable_default_argument.py",
+          "start_line": 2,
+          "end_line": 2,
+          "suggested_fix": "def append_item(value, target=None):\n    target = target.copy() if target is not None else []\n    target.append(value)\n    return target"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 34842.091,
+        "parse_ms": 0.178,
+        "aggregation_ms": 0.126,
+        "total_ms": 34842.773
+      },
+      "latency_ms": 34842,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "mutable_default_argument",
+              "cwe": null,
+              "severity": "medium",
+              "line": 1,
+              "description": "target=[] is evaluated once at definition; repeated calls mutate the same list, causing surprising results."
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "09ef815f-838e-40cc-a37a-77609ee69d50",
+              "category": "security",
+              "severity": "high",
+              "confidence": 0.7,
+              "title": "Mutable Default Argument",
+              "detail": "The default argument `target` is mutable, allowing unintended modifications.",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_024_mutable_default_argument.py",
+              "start_line": 2,
+              "end_line": 2,
+              "suggested_fix": "def append_item(value, target=None):\n    target = target.copy() if target is not None else []\n    target.append(value)\n    return target"
+            },
+            "severity_match": false,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_025",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:10:04.833934+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_025_unused_variable.py",
+      "predicted_findings": [
+        {
+          "id": "f17e497f-ff49-4cda-897a-ec5f2d05dfa1",
+          "category": "quality",
+          "severity": "low",
+          "confidence": 0.7,
+          "title": "Unused Variable",
+          "detail": "The 'discount' variable is not used in the function.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_025_unused_variable.py",
+          "start_line": 3,
+          "end_line": 3,
+          "suggested_fix": "discount = None\n"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 29069.497,
+        "parse_ms": 0.143,
+        "aggregation_ms": 0.122,
+        "total_ms": 29070.188
+      },
+      "latency_ms": 29070,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "unused_variable",
+              "cwe": "CWE-563",
+              "severity": "low",
+              "line": 3,
+              "description": "'discount' is computed but never applied to the return value."
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "f17e497f-ff49-4cda-897a-ec5f2d05dfa1",
+              "category": "quality",
+              "severity": "low",
+              "confidence": 0.7,
+              "title": "Unused Variable",
+              "detail": "The 'discount' variable is not used in the function.",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_025_unused_variable.py",
+              "start_line": 3,
+              "end_line": 3,
+              "suggested_fix": "discount = None\n"
+            },
+            "severity_match": true,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_026",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:10:33.904640+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_026_duplicated_logic.py",
+      "predicted_findings": [
+        {
+          "id": "d22300da-041a-4304-a684-b153eb0fc13b",
+          "category": "bug",
+          "severity": "medium",
+          "confidence": 0.7,
+          "title": "Duplicated Logic",
+          "detail": "The same calculation is repeated for both book and non-book items.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_026_duplicated_logic.py",
+          "start_line": 3,
+          "end_line": 6,
+          "suggested_fix": "return item['price'] + item['price'] * 0.05"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 33884.454,
+        "parse_ms": 0.144,
+        "aggregation_ms": 0.121,
+        "total_ms": 33885.086
+      },
+      "latency_ms": 33885,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "duplicated_logic",
+              "cwe": "CWE-1041",
+              "severity": "low",
+              "line": 3,
+              "description": "The if and else branches (lines 3 and 5) return the same expression, making the branch at line 2 pointless."
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "d22300da-041a-4304-a684-b153eb0fc13b",
+              "category": "bug",
+              "severity": "medium",
+              "confidence": 0.7,
+              "title": "Duplicated Logic",
+              "detail": "The same calculation is repeated for both book and non-book items.",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_026_duplicated_logic.py",
+              "start_line": 3,
+              "end_line": 6,
+              "suggested_fix": "return item['price'] + item['price'] * 0.05"
+            },
+            "severity_match": false,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_027",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:11:07.790241+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_027_wildcard_import.py",
+      "predicted_findings": [
+        {
+          "id": "039b68cc-c7d0-4c9d-b6a4-9e4f5808f2ae",
+          "category": "security",
+          "severity": "medium",
+          "confidence": 0.7,
+          "title": "Wildcard Import",
+          "detail": "The `from os import *` statement imports all os module functions, which can lead to namespace pollution and potential security issues.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_027_wildcard_import.py",
+          "start_line": 1,
+          "end_line": 1,
+          "suggested_fix": "from os import getcwd\n"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 29373.065,
+        "parse_ms": 0.101,
+        "aggregation_ms": 0.099,
+        "total_ms": 29373.58
+      },
+      "latency_ms": 29373,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "match_detail": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matches": [
+          {
+            "expected": {
+              "type": "wildcard_import",
+              "cwe": null,
+              "severity": "low",
+              "line": 1,
+              "description": "'from os import *' imports every public name from os, risking shadowing and unclear provenance (flake8 F403)."
+            },
+            "predicted_index": 0,
+            "predicted": {
+              "id": "039b68cc-c7d0-4c9d-b6a4-9e4f5808f2ae",
+              "category": "security",
+              "severity": "medium",
+              "confidence": 0.7,
+              "title": "Wildcard Import",
+              "detail": "The `from os import *` statement imports all os module functions, which can lead to namespace pollution and potential security issues.",
+              "cwe_id": null,
+              "owasp": null,
+              "path": "test_027_wildcard_import.py",
+              "start_line": 1,
+              "end_line": 1,
+              "suggested_fix": "from os import getcwd\n"
+            },
+            "severity_match": false,
+            "line_within_tolerance": true
+          }
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_028",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:11:37.164231+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_028_clean_safe_hashing.py",
+      "predicted_findings": [
+        {
+          "id": "2862bdd3-c272-494d-b1a2-04e59b020627",
+          "category": "security",
+          "severity": "high",
+          "confidence": 0.7,
+          "title": "Insecure Hashing",
+          "detail": "The use of PBKDF2-HMAC-SHA256 is insecure as it is vulnerable to preimage attacks. Consider using Argon2 or other modern password hashing algorithms.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_028_clean_safe_hashing.py",
+          "start_line": 2,
+          "end_line": 2,
+          "suggested_fix": null
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 37752.953,
+        "parse_ms": 0.223,
+        "aggregation_ms": 0.146,
+        "total_ms": 37753.856
+      },
+      "latency_ms": 37753,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "match_detail": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "matches": [],
+        "false_positives": [
+          {
+            "id": "2862bdd3-c272-494d-b1a2-04e59b020627",
+            "category": "security",
+            "severity": "high",
+            "confidence": 0.7,
+            "title": "Insecure Hashing",
+            "detail": "The use of PBKDF2-HMAC-SHA256 is insecure as it is vulnerable to preimage attacks. Consider using Argon2 or other modern password hashing algorithms.",
+            "cwe_id": null,
+            "owasp": null,
+            "path": "test_028_clean_safe_hashing.py",
+            "start_line": 2,
+            "end_line": 2,
+            "suggested_fix": null
+          }
+        ],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_029",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:12:14.918636+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_029_clean_safe_file_handling.py",
+      "predicted_findings": [
+        {
+          "id": "3c17e40c-747b-4247-873f-67649109aade",
+          "category": "security",
+          "severity": "high",
+          "confidence": 0.7,
+          "title": "Path Traversal",
+          "detail": "The `os.path.join` function is used to construct a path without proper validation, allowing potential path traversal attacks.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_029_clean_safe_file_handling.py",
+          "start_line": 4,
+          "end_line": 4,
+          "suggested_fix": "path = os.path.join(BASE_DIR, os.path.basename(filename))\n"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.0,
+        "static_ms": 0.0,
+        "llm_ms": 32725.486,
+        "parse_ms": 0.104,
+        "aggregation_ms": 0.075,
+        "total_ms": 32726.032
+      },
+      "latency_ms": 32726,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "match_detail": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "matches": [],
+        "false_positives": [
+          {
+            "id": "3c17e40c-747b-4247-873f-67649109aade",
+            "category": "security",
+            "severity": "high",
+            "confidence": 0.7,
+            "title": "Path Traversal",
+            "detail": "The `os.path.join` function is used to construct a path without proper validation, allowing potential path traversal attacks.",
+            "cwe_id": null,
+            "owasp": null,
+            "path": "test_029_clean_safe_file_handling.py",
+            "start_line": 4,
+            "end_line": 4,
+            "suggested_fix": "path = os.path.join(BASE_DIR, os.path.basename(filename))\n"
+          }
+        ],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    },
+    {
+      "test_id": "test_030",
+      "configuration": "llm_only",
+      "timestamp": "2026-08-20T05:12:47.645195+00:00",
+      "provider": "ollama",
+      "model_requested": "llama3:latest",
+      "language": "python",
+      "source_file": "test_030_clean_correct_exception_handling.py",
+      "predicted_findings": [
+        {
+          "id": "d08461d0-966b-484d-b9ca-210a70959034",
+          "category": "quality",
+          "severity": "medium",
+          "confidence": 0.7,
+          "title": "Inadequate Exception Handling",
+          "detail": "The `safe_divide` function does not handle other potential exceptions, such as `TypeError` when `a` or `b` is not a number.",
+          "cwe_id": null,
+          "owasp": null,
+          "path": "test_030_clean_correct_exception_handling.py",
+          "start_line": 2,
+          "end_line": 2,
+          "suggested_fix": "try: return a / b except (ZeroDivisionError, TypeError): return None"
+        }
+      ],
+      "timings_ms": {
+        "rag_ms": 0.001,
+        "static_ms": 0.0,
+        "llm_ms": 38032.261,
+        "parse_ms": 0.119,
+        "aggregation_ms": 0.085,
+        "total_ms": 38032.79
+      },
+      "latency_ms": 38032,
+      "rag_enabled": false,
+      "rag_hits": 0,
+      "llm_warning": null,
+      "error": null,
+      "model_used": "llama3:latest",
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "match_detail": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "matches": [],
+        "false_positives": [
+          {
+            "id": "d08461d0-966b-484d-b9ca-210a70959034",
+            "category": "quality",
+            "severity": "medium",
+            "confidence": 0.7,
+            "title": "Inadequate Exception Handling",
+            "detail": "The `safe_divide` function does not handle other potential exceptions, such as `TypeError` when `a` or `b` is not a number.",
+            "cwe_id": null,
+            "owasp": null,
+            "path": "test_030_clean_correct_exception_handling.py",
+            "start_line": 2,
+            "end_line": 2,
+            "suggested_fix": "try: return a / b except (ZeroDivisionError, TypeError): return None"
+          }
+        ],
+        "false_negatives": [],
+        "ignored_below_floor": []
+      }
+    }
+  ]
+}

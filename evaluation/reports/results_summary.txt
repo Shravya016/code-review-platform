@@ -1,0 +1,22 @@
+CODE REVIEW EVALUATION — SUMMARY
+========================================
+Model label      : ollama
+Configs          : static_only
+Test cases       : 12
+RAG split        : False
+Unverified GT    : True
+
+Detection metrics (micro over cases):
+  Static Analysis Only               P=1.000 R=0.667 F1=0.800  avg_latency=0ms  (tp=6 fp=0 fn=3, failed=0)
+
+Fix generation:
+  generated=2 evaluated=0 correct=0 accuracy=n/a
+
+WARNINGS:
+  - UNVERIFIED_GROUND_TRUTH: 12 test case(s) are NOT verified: ['test_001', 'test_002', 'test_003', 'test_004', 'test_005', 'test_006', 'test_007', 'test_008', 'test_009', 'test_010', 'test_011', 'test_012']
+  - SMALL_DATASET[static_only]: only 12 cases (<20); metrics are indicative, not statistically robust.
+  - P95_UNAVAILABLE[static_only]: only 12 latency samples (<20); p95 not reported.
+
+NOTE: Automated metrics only. Fix correctness and any qualitative claims
+require manual verification. Do not claim a configuration is superior unless
+the measured metrics above support it.

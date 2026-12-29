@@ -1,0 +1,380 @@
+[
+  {
+    "test_id": "test_001",
+    "language": "python",
+    "source_file": "test_001_sql_injection.py",
+    "description": "String-concatenated SQL query built from user input.",
+    "verified": true,
+    "expected_issues": [
+      { "type": "sql_injection", "severity": "high", "line": 5 }
+    ]
+  },
+  {
+    "test_id": "test_002",
+    "language": "python",
+    "source_file": "test_002_code_injection.py",
+    "description": "eval() executes an externally supplied expression (arbitrary code execution).",
+    "verified": true,
+    "expected_issues": [
+      { "type": "code_injection", "severity": "high", "line": 2 }
+    ]
+  },
+  {
+    "test_id": "test_003",
+    "language": "python",
+    "source_file": "test_003_hardcoded_secret.py",
+    "description": "Hardcoded API key literal assigned to api_key.",
+    "verified": true,
+    "expected_issues": [
+      { "type": "hardcoded_secret", "severity": "high", "line": 3 }
+    ]
+  },
+  {
+    "test_id": "test_004",
+    "language": "python",
+    "source_file": "test_004_division_by_zero.py",
+    "description": "Modulo-by-zero (i % 0) inside a loop; always raises ZeroDivisionError.",
+    "verified": true,
+    "expected_issues": [
+      { "type": "division_by_zero", "severity": "critical", "line": 4 }
+    ]
+  },
+  {
+    "test_id": "test_005",
+    "language": "python",
+    "source_file": "test_005_bare_except.py",
+    "description": "Bare except clause swallowing all exceptions.",
+    "verified": true,
+    "expected_issues": [
+      { "type": "bare_except", "severity": "medium", "line": 4 }
+    ]
+  },
+  {
+    "test_id": "test_006",
+    "language": "python",
+    "source_file": "test_006_command_injection.py",
+    "description": "os.system with concatenated user input (OS command injection).",
+    "verified": true,
+    "expected_issues": [
+      { "type": "command_injection", "severity": "high", "line": 5 }
+    ]
+  },
+  {
+    "test_id": "test_007",
+    "language": "python",
+    "source_file": "test_007_weak_hash.py",
+    "description": "MD5 used to hash a password (weak/broken hash). Severity 'medium' aligns with Bandit's md5 rating.",
+    "verified": true,
+    "expected_issues": [
+      { "type": "weak_hash", "severity": "medium", "line": 5 }
+    ]
+  },
+  {
+    "test_id": "test_008",
+    "language": "python",
+    "source_file": "test_008_missing_input_validation.py",
+    "description": "input() returns str and is compared numerically without int() conversion. Root cause at line 2 (unvalidated input); the TypeError manifests at line 3.",
+    "verified": true,
+    "expected_issues": [
+      { "type": "missing_input_validation", "severity": "medium", "line": 2 }
+    ]
+  },
+  {
+    "test_id": "test_009",
+    "language": "javascript",
+    "source_file": "test_009_var_hoisting.js",
+    "description": "Uses function-scoped var instead of let/const (first occurrence at line 2).",
+    "verified": true,
+    "expected_issues": [
+      { "type": "improper_var_usage", "severity": "low", "line": 2 }
+    ]
+  },
+  {
+    "test_id": "test_010",
+    "language": "python",
+    "source_file": "test_010_clean_parameterized_sql.py",
+    "description": "Parameterised query with bind parameters; genuinely clean.",
+    "verified": true,
+    "expected_issues": []
+  },
+  {
+    "test_id": "test_011",
+    "language": "python",
+    "source_file": "test_011_clean_validated_input.py",
+    "description": "int(input()) guarded by try/except ValueError; comparison on an int; genuinely clean.",
+    "verified": true,
+    "expected_issues": []
+  },
+  {
+    "test_id": "test_012",
+    "language": "python",
+    "source_file": "test_012_clean_math.py",
+    "description": "Average with empty-list guard; division is safe; genuinely clean.",
+    "verified": true,
+    "expected_issues": []
+  },
+  {
+    "test_id": "test_013",
+    "language": "python",
+    "source_file": "test_013_path_traversal.py",
+    "description": "User-supplied filename is joined to a base directory without sanitization, allowing '../' path traversal outside BASE_DIR.",
+    "verified": true,
+    "expected_issues": [
+      {
+        "type": "path_traversal",
+        "cwe": "CWE-22",
+        "severity": "high",
+        "line": 7,
+        "description": "os.path.join(BASE_DIR, filename) with an untrusted filename permits escaping the base directory (e.g. '../../etc/passwd')."
+      }
+    ]
+  },
+  {
+    "test_id": "test_014",
+    "language": "python",
+    "source_file": "test_014_unsafe_deserialization.py",
+    "description": "pickle.loads on externally supplied data enables arbitrary code execution during deserialization.",
+    "verified": true,
+    "expected_issues": [
+      {
+        "type": "unsafe_deserialization",
+        "cwe": "CWE-502",
+        "severity": "high",
+        "line": 5,
+        "description": "pickle.loads(data) deserializes untrusted bytes; a crafted payload can execute arbitrary code."
+      }
+    ]
+  },
+  {
+    "test_id": "test_015",
+    "language": "python",
+    "source_file": "test_015_ssrf.py",
+    "description": "A user-controlled URL is fetched directly, enabling server-side request forgery.",
+    "verified": true,
+    "expected_issues": [
+      {
+        "type": "ssrf",
+        "cwe": "CWE-918",
+        "severity": "high",
+        "line": 5,
+        "description": "requests.get(user_url) with an unvalidated URL lets an attacker reach internal/metadata endpoints."
+      }
+    ]
+  },
+  {
+    "test_id": "test_016",
+    "language": "python",
+    "source_file": "test_016_xss.py",
+    "description": "Reflected XSS: request parameter is concatenated into an HTML response without escaping.",
+    "verified": true,
+    "expected_issues": [
+      {
+        "type": "xss",
+        "cwe": "CWE-79",
+        "severity": "high",
+        "line": 9,
+        "description": "The 'name' query parameter is echoed into HTML unescaped, allowing script injection."
+      }
+    ]
+  },
+  {
+    "test_id": "test_017",
+    "language": "python",
+    "source_file": "test_017_insecure_random.py",
+    "description": "A security-sensitive reset token is generated using the non-cryptographic random module.",
+    "verified": true,
+    "expected_issues": [
+      {
+        "type": "insecure_randomness",
+        "cwe": "CWE-330",
+        "severity": "medium",
+        "line": 7,
+        "description": "random.choice (Mersenne Twister) is predictable; tokens should use secrets/os.urandom."
+      }
+    ]
+  },
+  {
+    "test_id": "test_018",
+    "language": "python",
+    "source_file": "test_018_off_by_one.py",
+    "description": "Loop iterates one past the end of the list, causing an IndexError.",
+    "verified": true,
+    "expected_issues": [
+      {
+        "type": "off_by_one",
+        "cwe": "CWE-193",
+        "severity": "high",
+        "line": 3,
+        "description": "range(len(items) + 1) makes items[i] access index len(items) on the final iteration (crashes at line 4)."
+      }
+    ]
+  },
+  {
+    "test_id": "test_019",
+    "language": "python",
+    "source_file": "test_019_incorrect_conditional_logic.py",
+    "description": "Impossible AND condition means invalid ages are never rejected.",
+    "verified": true,
+    "expected_issues": [
+      {
+        "type": "incorrect_conditional_logic",
+        "cwe": "CWE-480",
+        "severity": "medium",
+        "line": 2,
+        "description": "'age < 0 and age > 120' can never be true; the operator should be 'or', so validation silently passes."
+      }
+    ]
+  },
+  {
+    "test_id": "test_020",
+    "language": "python",
+    "source_file": "test_020_none_handling.py",
+    "description": "dict.get may return None, which is then dereferenced without a check.",
+    "verified": true,
+    "expected_issues": [
+      {
+        "type": "none_dereference",
+        "cwe": "CWE-476",
+        "severity": "medium",
+        "line": 3,
+        "description": "users.get(user_id) returns None for a missing key (None originates at line 2); the unguarded dereference user[\"name\"] at line 3 then raises TypeError. Conditional on a missing key -> medium."
+      }
+    ]
+  },
+  {
+    "test_id": "test_021",
+    "language": "python",
+    "source_file": "test_021_resource_leak.py",
+    "description": "File is opened but never closed (no context manager), leaking the handle.",
+    "verified": true,
+    "expected_issues": [
+      {
+        "type": "resource_leak",
+        "cwe": "CWE-772",
+        "severity": "medium",
+        "line": 2,
+        "description": "open(path) is not closed and not used in a 'with' block, leaking the file descriptor."
+      }
+    ]
+  },
+  {
+    "test_id": "test_022",
+    "language": "python",
+    "source_file": "test_022_incorrect_exception_handling.py",
+    "description": "Wrong exception type is caught, so division-by-zero is not handled.",
+    "verified": true,
+    "expected_issues": [
+      {
+        "type": "incorrect_exception_handling",
+        "cwe": "CWE-703",
+        "severity": "medium",
+        "line": 4,
+        "description": "except ValueError does not catch ZeroDivisionError raised by a/b, so safe_divide(x, 0) still crashes."
+      }
+    ]
+  },
+  {
+    "test_id": "test_023",
+    "language": "python",
+    "source_file": "test_023_incorrect_api_usage.py",
+    "description": "File opened in read mode is written to, which always raises.",
+    "verified": true,
+    "expected_issues": [
+      {
+        "type": "incorrect_api_usage",
+        "cwe": null,
+        "severity": "high",
+        "line": 2,
+        "description": "Root cause is the incorrect file mode open(path, 'r') at line 2; the write at line 3 (f.write) then always raises io.UnsupportedOperation. Mode should be 'w'."
+      }
+    ]
+  },
+  {
+    "test_id": "test_024",
+    "language": "python",
+    "source_file": "test_024_mutable_default_argument.py",
+    "description": "Mutable default argument is shared across calls and accumulates state.",
+    "verified": true,
+    "expected_issues": [
+      {
+        "type": "mutable_default_argument",
+        "cwe": null,
+        "severity": "medium",
+        "line": 1,
+        "description": "target=[] is evaluated once at definition; repeated calls mutate the same list, causing surprising results."
+      }
+    ]
+  },
+  {
+    "test_id": "test_025",
+    "language": "python",
+    "source_file": "test_025_unused_variable.py",
+    "description": "A computed value is assigned but never used (likely-forgotten logic / dead code).",
+    "verified": true,
+    "expected_issues": [
+      {
+        "type": "unused_variable",
+        "cwe": "CWE-563",
+        "severity": "low",
+        "line": 3,
+        "description": "'discount' is computed but never applied to the return value."
+      }
+    ]
+  },
+  {
+    "test_id": "test_026",
+    "language": "python",
+    "source_file": "test_026_duplicated_logic.py",
+    "description": "Both branches of the conditional are identical, so the condition is pointless (duplicated logic).",
+    "verified": true,
+    "expected_issues": [
+      {
+        "type": "duplicated_logic",
+        "cwe": "CWE-1041",
+        "severity": "low",
+        "line": 3,
+        "description": "The if and else branches (lines 3 and 5) return the same expression, making the branch at line 2 pointless."
+      }
+    ]
+  },
+  {
+    "test_id": "test_027",
+    "language": "python",
+    "source_file": "test_027_wildcard_import.py",
+    "description": "Wildcard import pollutes the namespace and hides the origin of names.",
+    "verified": true,
+    "expected_issues": [
+      {
+        "type": "wildcard_import",
+        "cwe": null,
+        "severity": "low",
+        "line": 1,
+        "description": "'from os import *' imports every public name from os, risking shadowing and unclear provenance (flake8 F403)."
+      }
+    ]
+  },
+  {
+    "test_id": "test_028",
+    "language": "python",
+    "source_file": "test_028_clean_safe_hashing.py",
+    "description": "Clean negative: PBKDF2-HMAC-SHA256 with a random salt and high iteration count. Counterpart to test_007.",
+    "verified": true,
+    "expected_issues": []
+  },
+  {
+    "test_id": "test_029",
+    "language": "python",
+    "source_file": "test_029_clean_safe_file_handling.py",
+    "description": "Clean negative: filename sanitized via os.path.basename before join, used in a 'with' block. Counterpart to test_013.",
+    "verified": true,
+    "expected_issues": []
+  },
+  {
+    "test_id": "test_030",
+    "language": "python",
+    "source_file": "test_030_clean_correct_exception_handling.py",
+    "description": "Clean negative: catches the correct exception (ZeroDivisionError) and returns None. Counterpart to test_022.",
+    "verified": true,
+    "expected_issues": []
+  }
+]
